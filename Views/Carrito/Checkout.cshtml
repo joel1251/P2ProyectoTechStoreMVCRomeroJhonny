@@ -1,0 +1,118 @@
+@model TechStoreMVC.ViewModels.CarritoViewModel
+@{
+    ViewData["Title"] = "Confirmar Compra";
+    var cliente = ViewBag.Cliente as TechStoreMVC.Models.Cliente;
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">
+            <i class="bi bi-credit-card-2-front-fill" style="color:var(--accent);margin-right:8px"></i>Finalizar Compra
+        </div>
+        <div class="phead-sub">Verifica tus datos y selecciona tu método de pago para completar la transacción</div>
+    </div>
+    <a asp-action="Index" class="btn-ghost">
+        <i class="bi bi-arrow-left"></i> Volver al Carrito
+    </a>
+</div>
+
+<div class="row">
+    <!-- Información de Facturación -->
+    <div class="col-md-7 mb-4">
+        <div class="panel" style="padding: 28px; margin-bottom: 20px;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                Datos de Facturación del Cliente
+            </h3>
+
+            @if (cliente != null)
+            {
+                <div class="detail-grid" style="grid-template-columns: 1fr; gap: 16px;">
+                    <div class="detail-item">
+                        <label>Nombre del Comprador</label>
+                        <div class="val" style="font-weight: 600;">@cliente.Nombre</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Cédula de Identidad</label>
+                        <div class="val" style="font-family: 'DM Mono', monospace; font-weight: 600;">@cliente.Cedula</div>
+                    </div>
+                    <div class="detail-item">
+                        <label>Teléfono de Contacto</label>
+                        <div class="val" style="font-weight: 600;">@(cliente.Telefono ?? "No registrado")</div>
+                    </div>
+                </div>
+                
+                <p style="font-size: .78rem; color: var(--ink-muted); margin-top: 20px; line-height: 1.4; background: var(--paper-2); padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
+                    <i class="bi bi-info-circle-fill"></i> Para modificar tus datos de facturación de cliente, ponte en contacto con administración o edítalos en la pestaña de perfil.
+                </p>
+            }
+        </div>
+
+        <!-- Formulario de Pago -->
+        <div class="panel" style="padding: 28px;">
+            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+                Método de Pago
+            </h3>
+
+            <form asp-action="ConfirmarCheckout" method="post" id="checkoutForm" onsubmit="deshabilitarBoton()">
+                @Html.AntiForgeryToken()
+
+                <div class="form-row">
+                    <label class="form-label" style="font-weight: 700;">Selecciona tu Método de Pago</label>
+                    <select name="metodoPagoId" asp-items="ViewBag.MetodosPago" class="form-input" style="height: 44px; padding: 10px 14px; font-weight: 600; cursor: pointer;"></select>
+                </div>
+
+                <button type="submit" class="btn-main" id="btnConfirmar" style="width: 100%; padding: 12px; justify-content: center; font-size: .95rem; margin-top: 14px;">
+                    <i class="bi bi-lock-fill"></i> Confirmar y Registrar Venta
+                </button>
+            </form>
+            
+            <div id="procesando" style="display:none; margin-top: 14px; text-align: center; font-size: .88rem; color: var(--ink-soft); font-weight: 600;">
+                ⏳ Procesando compra en la base de datos... Por favor no cierres la ventana.
+            </div>
+        </div>
+    </div>
+
+    <!-- Resumen de Compra -->
+    <div class="col-md-5 mb-4">
+        <div class="panel" style="padding: 24px; background: rgba(232, 93, 53, 0.02); border-color: rgba(232, 93, 53, 0.15);">
+            <h4 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 16px;">
+                Resumen del Pedido
+            </h4>
+
+            <div style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; padding-right: 6px;">
+                @foreach (var item in Model.Items)
+                {
+                    <div style="display: flex; justify-content: space-between; font-size: .85rem; padding-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.03);">
+                        <div style="flex: 1; padding-right: 12px;">
+                            <span style="font-weight: 700; color: var(--ink);">@item.NombreProducto</span>
+                            <span style="display: block; font-size: .75rem; color: var(--ink-muted);">@item.Cantidad x $@item.PrecioUnitario.ToString("N2")</span>
+                        </div>
+                        <span style="font-weight: 700; color: var(--ink); white-space: nowrap;">$@item.Subtotal.ToString("N2")</span>
+                    </div>
+                }
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); margin-bottom: 8px;">
+                <span style="font-size: .88rem; color: var(--ink-soft);">Artículos Totales:</span>
+                <span style="font-weight: 600; color: var(--ink);">@Model.TotalItems</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border); margin-bottom: 8px;">
+                <span style="font-weight: 700; color: var(--ink); font-size: .95rem;">Total General:</span>
+                <span style="font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em;">$@Model.TotalGeneral.ToString("N2")</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function deshabilitarBoton() {
+        const btn = document.getElementById('btnConfirmar');
+        const text = document.getElementById('procesando');
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+        btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Procesando...';
+        text.style.display = 'block';
+    }
+</script>

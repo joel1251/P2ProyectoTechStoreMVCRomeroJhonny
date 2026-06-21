@@ -1,0 +1,55 @@
+@model TechStoreMVC.Models.Garantia
+
+@{
+    ViewData["Title"] = "Nueva Garantía";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">Nueva Garantía</div>
+        <div class="phead-sub">Crear un plazo de garantía para productos</div>
+    </div>
+</div>
+
+<div class="form-section" style="max-width: 600px">
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="form-row">
+            <label asp-for="Nombre" class="form-label">Nombre de Garantía</label>
+            <input asp-for="Nombre" class="form-input" placeholder="Ej. Garantía Local 1 Año" />
+            <span asp-validation-for="Nombre" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Meses" class="form-label">Duración en Meses</label>
+            <input asp-for="Meses" class="form-input" type="number" min="0" max="120" placeholder="12" />
+            <span asp-validation-for="Meses" class="text-danger"></span>
+        </div>
+
+        <div class="form-row">
+            <label asp-for="Descripcion" class="form-label">Condiciones / Descripción</label>
+            <textarea asp-for="Descripcion" class="form-input" style="height: 100px" placeholder="Detalle de cobertura de la garantía…"></textarea>
+            <span asp-validation-for="Descripcion" class="text-danger"></span>
+        </div>
+
+        <div class="form-row form-check mb-3">
+            <label class="form-check-label">
+                <input class="form-check-input" asp-for="Activo" /> Habilitado / Activo
+            </label>
+        </div>
+
+        <div style="display:flex;gap:10px">
+            <button type="submit" class="btn-main">
+                <i class="bi bi-save"></i> Guardar
+            </button>
+            <a asp-action="Index" class="btn-ghost">
+                Cancelar
+            </a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Panel de Administración";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title"><i class="bi bi-gear-fill" style="color:var(--accent);margin-right:8px"></i>Panel de Administración</div>
+        <div class="phead-sub">Acceso exclusivo para Administradores — Gestión avanzada del sistema</div>
+    </div>
+    <span style="background:#fef2f2;color:#dc2626;font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:20px;border:1px solid rgba(220,38,38,.2)">
+        <i class="bi bi-shield-fill"></i> Solo Administrador
+    </span>
+</div>
+
+<!-- Tarjetas de resumen -->
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;margin-bottom:28px">
+    <a asp-controller="Categorias" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">🏷️</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Categorías</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+    <a asp-controller="Productos" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">📦</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Productos</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+    <a asp-controller="Proveedores" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">🚛</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Proveedores</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+    <a asp-controller="Clientes" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">👥</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Clientes</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+    <a asp-controller="Ventas" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">🧾</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Ventas</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+    <a asp-controller="DetalleVentas" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">📋</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Detalles</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Gestionar</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
+        </div>
+    </a>
+</div>
+
+<!-- Matriz de permisos -->
+<div class="panel">
+    <div style="padding:18px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px">
+        <i class="bi bi-table" style="color:var(--accent)"></i>
+        <strong style="font-size:.9rem">Matriz de permisos del sistema</strong>
+    </div>
+    <div style="overflow-x:auto">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Módulo / Acción</th>
+                    <th style="color:#dc2626">🔴 Administrador</th>
+                    <th style="color:#2563eb">🔵 Vendedor</th>
+                    <th style="color:#2a9d5c">🟢 Usuario</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var modulo in new[] { "Categorías", "Productos", "Proveedores", "Clientes", "Ventas", "Detalles Venta" })
+                {
+                    <tr>
+                        <td><strong>@modulo</strong></td>
+                        <td colspan="3" style="background:var(--paper-2);height:4px;padding:0"></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left:24px;color:var(--ink-muted)">Index (Listar)</td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left:24px;color:var(--ink-muted)">Details (Ver)</td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left:24px;color:var(--ink-muted)">Create (Crear)</td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left:24px;color:var(--ink-muted)">Edit (Editar)</td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                    </tr>
+                    <tr>
+                        <td style="padding-left:24px;color:var(--ink-muted)">Delete (Eliminar)</td>
+                        <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                        <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                        <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                    </tr>
+                }
+                <tr>
+                    <td><strong>Panel Administración</strong></td>
+                    <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                    <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                    <td><span class="chip off"><i class="bi bi-x-circle-fill"></i> Denegado</span></td>
+                </tr>
+                <tr>
+                    <td><strong>Pruebas de Permisos</strong></td>
+                    <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                    <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                    <td><span class="chip on"><i class="bi bi-check-circle-fill"></i> Permitido</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

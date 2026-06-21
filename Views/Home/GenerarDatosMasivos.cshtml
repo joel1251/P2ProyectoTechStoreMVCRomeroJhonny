@@ -1,0 +1,276 @@
+@model TechStoreMVC.ViewModels.GenerarDatosMasivosViewModel
+@{
+    ViewData["Title"] = "Generar Datos Masivos";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">
+            <i class="bi bi-database-fill-gear" style="color:var(--accent);margin-right:8px"></i>Generador de Datos Masivos
+        </div>
+        <div class="phead-sub">Simulación de 500.000 ventas para pruebas de rendimiento</div>
+    </div>
+    <span style="background:#fef2f2;color:#dc2626;font-size:.72rem;font-weight:700;padding:5px 14px;border-radius:20px;border:1px solid rgba(220,38,38,.2)">
+        <i class="bi bi-shield-fill"></i> Solo Administrador
+    </span>
+</div>
+
+<!-- Advertencia condicional según población actual -->
+@if (Model.YaPoblada)
+{
+    <div style="background:#fef2f2;border:1px solid rgba(220,38,38,.25);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start">
+        <i class="bi bi-exclamation-octagon-fill" style="color:#dc2626;font-size:1.5rem;flex-shrink:0;margin-top:2px"></i>
+        <div>
+            <div style="font-weight:700;color:#991b1b;margin-bottom:6px">La base ya contiene datos masivos.</div>
+            <div style="font-size:.875rem;color:#7f1d1d;line-height:1.7">
+                Se detectaron datos registrados en la base de datos PostgreSQL (incluyendo <strong>@Model.TotalVentas.ToString("N0") ventas</strong> y <strong>@Model.TotalProductos.ToString("N0") productos</strong>).<br>
+                Si decides continuar, <strong>se eliminarán de forma irreversible</strong> todas las categorías, productos, clientes, proveedores, ventas y detalles de venta actuales.<br>
+                Se requiere **doble confirmación** para evitar pérdida accidental de datos.
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div style="background:#fef8ed;border:1px solid rgba(217,119,6,.25);border-radius:12px;padding:20px 24px;margin-bottom:24px;display:flex;gap:16px;align-items:flex-start">
+        <i class="bi bi-exclamation-triangle-fill" style="color:#d97706;font-size:1.4rem;flex-shrink:0;margin-top:2px"></i>
+        <div>
+            <div style="font-weight:700;color:#92400e;margin-bottom:6px">Operación de alto impacto</div>
+            <div style="font-size:.875rem;color:#78350f;line-height:1.7">
+                Este proceso insertará <strong>más de 500.000 registros</strong> en la base de datos PostgreSQL.<br>
+                La operación puede tardar <strong>varios minutos</strong> dependiendo del hardware.<br>
+                <strong>No cerrar el navegador</strong> ni interrumpir la petición durante el proceso.
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Historial de última generación -->
+@if (Model.FechaUltimaGeneracion.HasValue)
+{
+    <div class="panel" style="margin-bottom:24px;background:rgba(37,99,235,0.03);border:1px solid rgba(37,99,235,0.15)">
+        <div style="padding:14px 20px;font-weight:700;font-size:.88rem;display:flex;align-items:center;justify-content:space-between;color:#1d4ed8;border-bottom:1px solid rgba(37,99,235,0.1)">
+            <span style="display:flex;align-items:center;gap:8px">
+                <i class="bi bi-clock-history"></i> Metadatos de la última ejecución
+            </span>
+            <span style="font-size:.70rem;font-weight:700;background:#2563eb;color:#fff;padding:2px 10px;border-radius:20px">
+                Completada
+            </span>
+        </div>
+        <div style="padding:16px 20px;display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;font-size:.85rem;color:var(--ink-soft)">
+            <div>
+                <i class="bi bi-calendar-event" style="margin-right:6px"></i><strong>Última Generación:</strong> @Model.FechaUltimaGeneracion.Value.ToString("dd/MM/yyyy HH:mm:ss") (Hora Local)
+            </div>
+            <div>
+                <i class="bi bi-stopwatch" style="margin-right:6px"></i><strong>Duración de Carga:</strong> @(Model.DuracionUltimaGeneracion ?? "Desconocida")
+            </div>
+        </div>
+    </div>
+}
+
+<!-- Resumen de lo que se va a generar (con estadísticas en tiempo real) -->
+<h3 style="font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:14px">Estadísticas reales en PostgreSQL</h3>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:28px">
+    @{
+        var items = new[]
+        {
+            ("bi-tags-fill",        "#2563eb", "#eff6ff",  Model.TotalCategorias.ToString("N0"), "Categorías Registradas", "Objetivo: 20"),
+            ("bi-box-seam-fill",    "#0891b2", "#ecfeff",  Model.TotalProductos.ToString("N0"),  "Productos Registrados",  "Objetivo: 500"),
+            ("bi-people-fill",      "#2a9d5c", "#edfaf4",  Model.TotalClientes.ToString("N0"),   "Clientes Registrados",   "Objetivo: 5.000"),
+            ("bi-receipt",          "#e85d35", "#fdf1ed",  Model.TotalVentas.ToString("N0"),     "Ventas Registradas",     "Objetivo: 500.000"),
+            ("bi-list-check",       "#dc2626", "#fef2f2",  Model.TotalDetalleVentas.ToString("N0"), "Detalles de Ventas", "Objetivo: ~1.5M"),
+        };
+    }
+    @foreach (var (icon, color, bg, cantidad, label, sub) in items)
+    {
+        <div class="panel" style="padding:18px 20px">
+            <div style="width:36px;height:36px;border-radius:9px;background:@bg;display:flex;align-items:center;justify-content:center;margin-bottom:10px">
+                <i class="bi @icon" style="color:@color;font-size:1rem"></i>
+            </div>
+            <div style="font-size:1.3rem;font-weight:800;color:var(--ink);letter-spacing:-.02em">@cantidad</div>
+            <div style="font-size:.78rem;font-weight:700;color:var(--ink-soft);margin-top:2px">@label</div>
+            <div style="font-size:.68rem;color:var(--ink-muted);margin-top:1px">@sub</div>
+        </div>
+    }
+</div>
+
+<!-- Detalles técnicos -->
+<div class="panel" style="margin-bottom:24px">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px">
+        <i class="bi bi-gear-fill" style="color:var(--accent)"></i> Estrategia de inserción masiva optimizada
+    </div>
+    <div style="padding:20px;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:16px">
+        <div>
+            <div style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:8px">Optimizaciones activas</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+                @foreach (var opt in new[] {
+                    "AutoDetectChanges = false",
+                    "QueryTrackingBehavior = NoTracking",
+                    "Batch size: 5.000 registros",
+                    "SaveChanges cada batch",
+                    "ChangeTracker.Clear() post-batch",
+                    "Precios en diccionario en memoria",
+                })
+                {
+                    <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink-soft)">
+                        <i class="bi bi-check-circle-fill" style="color:var(--green)"></i> @opt
+                    </div>
+                }
+            </div>
+        </div>
+        <div>
+            <div style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:8px">Algoritmo de datos</div>
+            <div style="display:flex;flex-direction:column;gap:6px">
+                @foreach (var dato in new[] {
+                    "Nombres y apellidos combinados (5.000 únicos)",
+                    "Precios coherentes por tipo de producto",
+                    "Cédulas y teléfonos únicos ecuatorianos",
+                    "Fechas realistas distribuidas en 3 años",
+                    "Detalles de venta relacionados con cascada",
+                    "Semilla aleatoria fija (reproducibilidad)",
+                })
+                {
+                    <div style="display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--ink-soft)">
+                        <i class="bi bi-info-circle-fill" style="color:#2563eb"></i> @dato
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Formulario de confirmación -->
+<div class="panel">
+    <div style="padding:16px 20px;border-bottom:1px solid var(--border);font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px">
+        <i class="bi bi-lock-fill" style="color:#dc2626"></i> Confirmación de seguridad
+    </div>
+    <div style="padding:24px 28px">
+        <form asp-action="GenerarDatosMasivos" method="post" id="seederForm">
+            @Html.AntiForgeryToken()
+            
+            @if (Model.YaPoblada)
+            {
+                <!-- DOBLE CONFIRMACIÓN CHECKBOXES -->
+                <div style="margin-bottom:20px;display:flex;flex-direction:column;gap:12px;background:rgba(220,38,38,0.02);padding:16px;border-radius:10px;border:1px solid rgba(220,38,38,0.08)">
+                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--ink-soft);cursor:pointer">
+                        <input type="checkbox" name="confirmarBorrado" id="checkBorrado" value="true" onchange="validarDobleConfirmacion()" style="width:16px;height:16px;margin-top:2px;cursor:pointer" />
+                        <span>Entiendo que se **vaciarán por completo** todas las tablas de negocio actuales antes de la nueva carga.</span>
+                    </label>
+                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--ink-soft);cursor:pointer">
+                        <input type="checkbox" name="confirmarRegeneracion" id="checkRegen" value="true" onchange="validarDobleConfirmacion()" style="width:16px;height:16px;margin-top:2px;cursor:pointer" />
+                        <span>Confirmo que deseo iniciar la generación y siembra de 500.000 nuevas transacciones realistas.</span>
+                    </label>
+                </div>
+                
+                <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+                    <div style="flex:1;min-width:220px">
+                        <label style="display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">
+                            Escribe REGENERAR
+                        </label>
+                        <input type="text"
+                               name="confirmarText"
+                               id="campoConfirmar"
+                               placeholder="REGENERAR"
+                               autocomplete="off"
+                               style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Mono',monospace;font-size:.95rem;font-weight:600;color:var(--ink);background:var(--paper-2);outline:none;transition:border .15s,box-shadow .15s;"
+                               oninput="validarDobleConfirmacion()" />
+                    </div>
+                    <button type="submit"
+                            id="btnSeeder"
+                            disabled
+                            style="display:flex;align-items:center;gap:8px;background:#dc2626;color:#fff;border:none;border-radius:10px;padding:12px 24px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:not-allowed;transition:all .15s;opacity:.5"
+                            onclick="mostrarCargando()">
+                        <i class="bi bi-database-fill-exclamation"></i>
+                        Regenerar Base de Datos
+                    </button>
+                </div>
+            }
+            else
+            {
+                <!-- CONFIRMACIÓN SIMPLE -->
+                <p style="font-size:.875rem;color:var(--ink-soft);margin-bottom:20px">
+                    Para confirmar la operación inicial, escribe <strong style="color:var(--ink);font-family:'DM Mono',monospace">CONFIRMAR</strong> en el campo y presiona el botón.
+                </p>
+                <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+                    <div style="flex:1;min-width:220px">
+                        <label style="display:block;font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:6px">
+                            Escribe CONFIRMAR
+                        </label>
+                        <input type="text"
+                               name="confirmarText"
+                               id="campoConfirmar"
+                               placeholder="CONFIRMAR"
+                               autocomplete="off"
+                               style="width:100%;border:1.5px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Mono',monospace;font-size:.95rem;font-weight:600;color:var(--ink);background:var(--paper-2);outline:none;transition:border .15s,box-shadow .15s;"
+                               oninput="validarConfirmacionSimple()" />
+                    </div>
+                    <button type="submit"
+                            id="btnSeeder"
+                            disabled
+                            style="display:flex;align-items:center;gap:8px;background:#dc2626;color:#fff;border:none;border-radius:10px;padding:12px 24px;font-family:inherit;font-size:.9rem;font-weight:700;cursor:not-allowed;transition:all .15s;opacity:.5"
+                            onclick="mostrarCargando()">
+                        <i class="bi bi-database-fill-add"></i>
+                        Ejecutar Seeder Masivo
+                    </button>
+                </div>
+            }
+        </form>
+
+        <!-- Estado de carga -->
+        <div id="cargando" style="display:none;margin-top:24px;padding:20px;background:var(--paper-2);border-radius:10px;text-align:center">
+            <div style="font-size:1.5rem;margin-bottom:10px">⏳</div>
+            <div style="font-weight:700;color:var(--ink);margin-bottom:6px">Generando datos masivos...</div>
+            <div style="font-size:.875rem;color:var(--ink-muted)">
+                Esto puede tardar varios minutos. No cierre esta ventana ni interrumpa el proceso.
+            </div>
+            <div style="margin-top:16px;background:var(--border);border-radius:20px;height:6px;overflow:hidden">
+                <div style="height:100%;background:var(--accent);border-radius:20px;animation:progress-bar 3s ease-in-out infinite;width:40%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@keyframes progress-bar {
+        0%   { transform: translateX(-100%); }
+        50%  { transform: translateX(150%); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+
+<script>
+    function validarConfirmacionSimple() {
+        const input = document.getElementById('campoConfirmar');
+        const btn = document.getElementById('btnSeeder');
+        const esValido = input.value.trim() === 'CONFIRMAR';
+        btn.disabled = !esValido;
+        btn.style.opacity = esValido ? '1' : '0.5';
+        btn.style.cursor  = esValido ? 'pointer' : 'not-allowed';
+        input.style.borderColor = esValido ? 'var(--green)' : 'var(--border)';
+    }
+
+    function validarDobleConfirmacion() {
+        const checkBorrado = document.getElementById('checkBorrado');
+        const checkRegen = document.getElementById('checkRegen');
+        const input = document.getElementById('campoConfirmar');
+        const btn = document.getElementById('btnSeeder');
+        
+        const checksMarcados = checkBorrado.checked && checkRegen.checked;
+        const textoCorrecto = input.value.trim() === 'REGENERAR';
+        const esValido = checksMarcados && textoCorrecto;
+        
+        btn.disabled = !esValido;
+        btn.style.opacity = esValido ? '1' : '0.5';
+        btn.style.cursor  = esValido ? 'pointer' : 'not-allowed';
+        input.style.borderColor = textoCorrecto ? 'var(--green)' : 'var(--border)';
+    }
+
+    function mostrarCargando() {
+        const btn = document.getElementById('btnSeeder');
+        if (!btn.disabled) {
+            document.getElementById('cargando').style.display = 'block';
+            btn.disabled = true;
+            btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Procesando...';
+        }
+    }
+</script>

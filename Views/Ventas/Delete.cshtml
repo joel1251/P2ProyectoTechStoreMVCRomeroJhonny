@@ -1,0 +1,45 @@
+@model TechStoreMVC.Models.Venta
+
+@{
+    ViewData["Title"] = "Eliminar Venta";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Está seguro de que desea eliminar esta venta?</h3>
+<div>
+    <h4>Venta</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Cliente
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.Cliente?.Nombre ?? "—")
+        </dd>
+        <dt class="col-sm-2">
+            Fecha Venta
+        </dt>
+        <dd class="col-sm-10">
+            @Model.FechaVenta.ToString("dd/MM/yyyy HH:mm:ss")
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Total)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Total.ToString("C2")
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Activo)
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.Activo ? "Sí" : "No")
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

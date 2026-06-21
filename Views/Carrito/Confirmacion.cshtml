@@ -1,0 +1,75 @@
+@model TechStoreMVC.Models.Venta
+@{
+    ViewData["Title"] = "¡Gracias por tu compra!";
+}
+
+<div class="panel" style="max-width: 680px; margin: 0 auto; padding: 40px; text-align: center; border-top: 5px solid var(--green); margin-bottom: 24px;">
+    <!-- Éxito Header -->
+    <div style="width: 72px; height: 72px; background: var(--green-lt); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+        <i class="bi bi-check-circle-fill" style="color: var(--green); font-size: 2.5rem;"></i>
+    </div>
+    
+    <h1 style="font-size: 1.6rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; letter-spacing: -.02em;">
+        ¡Compra Procesada con Éxito!
+    </h1>
+    <p style="color: var(--ink-soft); font-size: .95rem; margin-bottom: 32px;">
+        Hemos recibido tu pedido correctamente. A continuación se detallan los datos de tu comprobante de compra.
+    </p>
+
+    <!-- Datos del Comprobante -->
+    <div style="background: var(--paper-2); border-radius: 12px; padding: 24px; border: 1px solid var(--border); text-align: left; margin-bottom: 32px;">
+        <h4 style="font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px;">
+            Resumen de Facturación
+        </h4>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; font-size: .88rem; color: var(--ink-soft); margin-bottom: 20px;">
+            <div>
+                <strong>Nro. Comprobante:</strong> <span style="font-family: 'DM Mono', monospace; font-weight: 600; color: var(--ink);">#@Model.Id</span>
+            </div>
+            <div>
+                <strong>Fecha/Hora:</strong> @Model.FechaVenta.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")
+            </div>
+            <div>
+                <strong>Cliente:</strong> @Model.Cliente?.Nombre
+            </div>
+            <div>
+                <strong>Cédula:</strong> <span style="font-family: 'DM Mono', monospace;">@Model.Cliente?.Cedula</span>
+            </div>
+            <div>
+                <strong>Método de Pago:</strong> @Model.MetodoPago?.Nombre
+            </div>
+        </div>
+
+        <!-- Tabla Simple de Artículos -->
+        <h4 style="font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 6px;">
+            Artículos Comprados
+        </h4>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px;">
+            @if (Model.Detalles != null)
+            {
+                foreach (var det in Model.Detalles)
+                {
+                    <div style="display: flex; justify-content: space-between; font-size: .85rem;">
+                        <span>@det.Producto?.Nombre <strong style="color: var(--ink-muted); font-size: .78rem;">(x@det.Cantidad)</strong></span>
+                        <span style="font-weight: 600; color: var(--ink);">$@det.Subtotal.ToString("N2")</span>
+                    </div>
+                }
+            }
+        </div>
+
+        <div style="display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px dashed var(--border); font-size: 1.1rem;">
+            <strong style="color: var(--ink);">Total Facturado:</strong>
+            <strong style="color: var(--accent); font-size: 1.25rem;">$@Model.Total.ToString("N2")</strong>
+        </div>
+    </div>
+
+    <!-- Navegación -->
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a asp-controller="Tienda" asp-action="Index" class="btn-main">
+            <i class="bi bi-shop"></i> Seguir Comprando
+        </a>
+        <a asp-controller="Compras" asp-action="Index" class="btn-ghost">
+            <i class="bi bi-bag-check"></i> Ver Mis Compras
+        </a>
+    </div>
+</div>

@@ -1,0 +1,737 @@
+@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Http
+@inject SignInManager<TechStoreMVC.Models.ApplicationUser> SignInManager
+@inject UserManager<TechStoreMVC.Models.ApplicationUser> UserManager
+@{
+    int cartCount = 0;
+    var cartJson = Context.Session.GetString("Carrito");
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        try
+        {
+            var cart = System.Text.Json.JsonSerializer.Deserialize<TechStoreMVC.ViewModels.CarritoViewModel>(cartJson);
+            cartCount = cart?.TotalItems ?? 0;
+        }
+        catch {}
+    }
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — TechStore</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink:        #1a1a2e;
+            --ink-soft:   #4a4a6a;
+            --ink-muted:  #8888aa;
+            --paper:      #fafaf8;
+            --paper-2:    #f3f2ee;
+            --paper-3:    #e8e6df;
+            --accent:     #e85d35;
+            --accent-dk:  #c94a26;
+            --accent-lt:  #fdf1ed;
+            --green:      #2a9d5c;
+            --green-lt:   #edfaf4;
+            --amber:      #d97706;
+            --amber-lt:   #fef8ed;
+            --border:     #e0ddd6;
+            --sidebar-w:  232px;
+            --top-h:      56px;
+            --radius:     10px;
+            --shadow:     0 1px 4px rgba(26,26,46,.07), 0 4px 16px rgba(26,26,46,.05);
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--paper);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        /* ─── SIDEBAR ─── */
+        .nav-rail {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--sidebar-w);
+            background: var(--ink);
+            display: flex;
+            flex-direction: column;
+            z-index: 200;
+            overflow-y: auto;
+        }
+
+        .rail-logo {
+            padding: 22px 20px 18px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+        }
+
+        .rail-logo .wordmark {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.01em;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .rail-logo .dot {
+            width: 28px; height: 28px;
+            background: var(--accent);
+            border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: .8rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .rail-logo .sub {
+            font-size: .72rem;
+            color: rgba(255,255,255,.35);
+            font-weight: 400;
+            margin-top: 1px;
+        }
+
+        .rail-group {
+            padding: 16px 12px 4px;
+        }
+
+        .rail-group-label {
+            font-size: .64rem;
+            font-weight: 600;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,.25);
+            padding: 0 8px 6px;
+        }
+
+        .rail-link {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            color: rgba(255,255,255,.5);
+            text-decoration: none;
+            font-size: .875rem;
+            font-weight: 500;
+            margin-bottom: 1px;
+            transition: color .15s, background .15s;
+        }
+
+        .rail-link i { font-size: 1rem; width: 18px; text-align: center; }
+
+        .rail-link:hover {
+            color: rgba(255,255,255,.9);
+            background: rgba(255,255,255,.06);
+        }
+
+        .rail-link.here {
+            color: #fff;
+            background: rgba(232,93,53,.18);
+        }
+
+        .rail-link.here i { color: var(--accent); }
+
+        /* ─── TOPBAR ─── */
+        .topbar {
+            position: fixed;
+            top: 0; left: var(--sidebar-w); right: 0;
+            height: var(--top-h);
+            background: var(--paper);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            gap: 12px;
+            z-index: 100;
+        }
+
+        .topbar-crumb {
+            font-size: .875rem;
+            color: var(--ink-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .topbar-crumb strong { color: var(--ink); font-weight: 600; }
+
+        .topbar-pill {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--green-lt);
+            color: var(--green);
+            font-size: .72rem;
+            font-weight: 600;
+            padding: 4px 11px;
+            border-radius: 20px;
+            border: 1px solid rgba(42,157,92,.15);
+        }
+
+        /* ─── CANVAS ─── */
+        .canvas {
+            margin-left: var(--sidebar-w);
+            padding-top: var(--top-h);
+            min-height: 100vh;
+        }
+
+        .page {
+            padding: 28px 32px 48px;
+            max-width: 1200px;
+        }
+
+        /* ─── PAGE HEAD ─── */
+        .phead {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+
+        .phead-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            color: var(--ink);
+            line-height: 1.2;
+        }
+
+        .phead-sub {
+            font-size: .83rem;
+            color: var(--ink-muted);
+            margin-top: 3px;
+        }
+
+        /* ─── SEARCH STRIP ─── */
+        .search-strip {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+
+        .sfield {
+            flex: 1;
+            position: relative;
+            max-width: 380px;
+        }
+
+        .sfield i {
+            position: absolute;
+            left: 11px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-muted);
+            font-size: .9rem;
+        }
+
+        .sfield input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 7px 12px 7px 32px;
+            font-family: inherit;
+            font-size: .875rem;
+            color: var(--ink);
+            background: var(--paper-2);
+            outline: none;
+            transition: border .15s, box-shadow .15s;
+        }
+
+        .sfield input:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(232,93,53,.12);
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn-main {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: var(--accent); color: #fff;
+            border: none; border-radius: 8px;
+            padding: 8px 18px;
+            font-family: inherit; font-size: .875rem; font-weight: 600;
+            cursor: pointer; text-decoration: none;
+            transition: background .15s, transform .1s, box-shadow .15s;
+        }
+
+        .btn-main:hover {
+            background: var(--accent-dk); color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(232,93,53,.35);
+        }
+
+        .btn-ghost {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: transparent; color: var(--ink-soft);
+            border: 1px solid var(--border); border-radius: 8px;
+            padding: 7px 14px;
+            font-family: inherit; font-size: .875rem; font-weight: 500;
+            cursor: pointer; text-decoration: none;
+            transition: background .15s, color .15s;
+        }
+
+        .btn-ghost:hover { background: var(--paper-2); color: var(--ink); }
+
+        .btn-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 30px; height: 30px; border-radius: 7px;
+            font-size: .85rem; cursor: pointer; text-decoration: none;
+            transition: background .15s, color .15s;
+            border: 1px solid transparent;
+        }
+
+        .btn-icon.edit {
+            background: #eff6ff; color: #2563eb;
+            border-color: rgba(37,99,235,.12);
+        }
+
+        .btn-icon.edit:hover { background: #2563eb; color: #fff; }
+
+        .btn-icon.view {
+            background: var(--green-lt); color: var(--green);
+            border-color: rgba(42,157,92,.12);
+        }
+
+        .btn-icon.view:hover { background: var(--green); color: #fff; }
+
+        .btn-icon.del {
+            background: #fef2f2; color: #dc2626;
+            border-color: rgba(220,38,38,.12);
+        }
+
+        .btn-icon.del:hover { background: #dc2626; color: #fff; }
+
+        /* ─── TABLE PANEL ─── */
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table thead th {
+            background: var(--paper-2);
+            font-size: .72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--ink-muted);
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        .data-table tbody tr {
+            border-bottom: 1px solid var(--paper-2);
+            transition: background .1s;
+        }
+
+        .data-table tbody tr:last-child { border-bottom: none; }
+        .data-table tbody tr:hover { background: var(--paper); }
+
+        .data-table tbody td {
+            padding: 11px 16px;
+            font-size: .875rem;
+            color: var(--ink);
+            vertical-align: middle;
+        }
+
+        .data-table tbody td.muted { color: var(--ink-muted); }
+        .data-table tbody td.mono {
+            font-family: 'DM Mono', monospace;
+            font-size: .8rem;
+            color: var(--ink-muted);
+        }
+
+        /* ─── CHIPS / BADGES ─── */
+        .chip {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: .72rem;
+            font-weight: 600;
+        }
+
+        .chip.on  { background: var(--green-lt);  color: var(--green); }
+        .chip.off { background: #fef2f2; color: #dc2626; }
+        .chip.cat { background: #eff6ff; color: #2563eb; }
+        .chip.warn { background: var(--amber-lt); color: var(--amber); }
+
+        /* ─── EMPTY STATE ─── */
+        .empty {
+            padding: 64px 24px;
+            text-align: center;
+            color: var(--ink-muted);
+        }
+
+        .empty-icon {
+            font-size: 2.2rem;
+            opacity: .3;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .empty p { font-size: .9rem; }
+
+        /* ─── PAGINATION ─── */
+        .pager {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            border-top: 1px solid var(--border);
+        }
+
+        .pager-info { font-size: .8rem; color: var(--ink-muted); }
+
+        .pager-nav { display: flex; gap: 3px; }
+
+        .pager-nav a,
+        .pager-nav span {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-width: 32px; height: 32px;
+            border-radius: 7px;
+            font-size: .82rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background .15s, color .15s;
+            border: 1px solid var(--border);
+            color: var(--ink-soft);
+            padding: 0 4px;
+        }
+
+        .pager-nav a:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .pager-nav .cur    { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .pager-nav .off    { color: var(--paper-3); pointer-events: none; }
+
+        /* ─── FORM STYLES ─── */
+        .form-section {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px 28px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+        }
+
+        .form-row { margin-bottom: 18px; }
+
+        .form-label {
+            display: block;
+            font-size: .75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .05em;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 9px 13px;
+            font-family: inherit;
+            font-size: .875rem;
+            color: var(--ink);
+            background: var(--paper-2);
+            outline: none;
+            transition: border .15s, box-shadow .15s, background .15s;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(232,93,53,.1);
+        }
+
+        .form-input.invalid { border-color: #dc2626; }
+
+        .text-danger { color: #dc2626; font-size: .78rem; margin-top: 4px; }
+        .field-validation-error { color: #dc2626; font-size: .78rem; }
+        .input-validation-error { border-color: #dc2626 !important; }
+        .validation-summary-errors {
+            background: #fef2f2;
+            border: 1px solid rgba(220,38,38,.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: #dc2626;
+            font-size: .85rem;
+            margin-bottom: 18px;
+        }
+
+        /* ─── DETAIL VIEW ─── */
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        .detail-item label {
+            font-size: .72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--ink-muted);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .detail-item .val {
+            font-size: .95rem;
+            color: var(--ink);
+            font-weight: 500;
+        }
+
+        /* ─── FOOTER ─── */
+        .foot {
+            text-align: center;
+            padding: 20px;
+            color: var(--ink-muted);
+            font-size: .75rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ─── TOAST ALERTS ─── */
+        .ts-alert {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: .875rem;
+            font-weight: 500;
+            animation: slideIn .25s ease;
+        }
+
+        @@keyframes slideIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .ts-alert-success {
+            background: var(--green-lt);
+            color: var(--green);
+            border: 1px solid rgba(42,157,92,.2);
+        }
+
+        .ts-alert-error {
+            background: #fef2f2;
+            color: #dc2626;
+            border: 1px solid rgba(220,38,38,.2);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV RAIL -->
+    <nav class="nav-rail">
+        <div class="rail-logo">
+            <div class="wordmark">
+                <span class="dot"><i class="bi bi-cpu-fill"></i></span>
+                <div>
+                    TechStore
+                    <span class="sub">Gestión de inventario</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="rail-group">
+            <div class="rail-group-label">Principal</div>
+            <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Home" ? "here" : "")"
+               asp-controller="Home" asp-action="Index">
+                <i class="bi bi-house-door"></i> Inicio
+            </a>
+            @if (User.IsInRole("Administrador") || User.IsInRole("Vendedor"))
+            {
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reportes" ? "here" : "")"
+                   asp-controller="Reportes" asp-action="Index">
+                    <i class="bi bi-bar-chart-line-fill"></i> Estadísticas
+                </a>
+            }
+        </div>
+
+        <div class="rail-group">
+            <div class="rail-group-label">Tienda</div>
+            <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Tienda" ? "here" : "")"
+               asp-controller="Tienda" asp-action="Index">
+                <i class="bi bi-shop"></i> Tienda Pública
+            </a>
+            <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Carrito" ? "here" : "")"
+               asp-controller="Carrito" asp-action="Index" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <span style="display: flex; align-items: center; gap: 9px;">
+                    <i class="bi bi-cart3"></i> Carrito
+                </span>
+                @if (cartCount > 0)
+                {
+                    <span style="font-size: .7rem; font-weight: 700; background: var(--accent); color: #fff; padding: 2px 7.5px; border-radius: 20px; line-height: 1;">@cartCount</span>
+                }
+            </a>
+            @if (User.IsInRole("Usuario") || User.IsInRole("Administrador"))
+            {
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Compras" ? "here" : "")"
+                   asp-controller="Compras" asp-action="Index">
+                    <i class="bi bi-bag-check"></i> Mis Compras
+                </a>
+            }
+        </div>
+
+        @if (User.IsInRole("Administrador") || User.IsInRole("Vendedor"))
+        {
+            <div class="rail-group">
+                <div class="rail-group-label">Catálogo</div>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Categorias" ? "here" : "")"
+                   asp-controller="Categorias" asp-action="Index">
+                    <i class="bi bi-tags"></i> Categorías
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Productos" ? "here" : "")"
+                   asp-controller="Productos" asp-action="Index">
+                    <i class="bi bi-box-seam"></i> Productos
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Proveedores" ? "here" : "")"
+                   asp-controller="Proveedores" asp-action="Index">
+                    <i class="bi bi-truck"></i> Proveedores
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Garantias" ? "here" : "")"
+                   asp-controller="Garantias" asp-action="Index">
+                    <i class="bi bi-shield-check"></i> Garantías
+                </a>
+            </div>
+
+            <div class="rail-group">
+                <div class="rail-group-label">Ventas</div>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Clientes" ? "here" : "")"
+                   asp-controller="Clientes" asp-action="Index">
+                    <i class="bi bi-people"></i> Clientes
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Ventas" ? "here" : "")"
+                   asp-controller="Ventas" asp-action="Index">
+                    <i class="bi bi-receipt"></i> Ventas
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "MetodosPago" ? "here" : "")"
+                   asp-controller="MetodosPago" asp-action="Index">
+                    <i class="bi bi-credit-card"></i> Métodos de Pago
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "DetalleVentas" ? "here" : "")"
+                   asp-controller="DetalleVentas" asp-action="Index">
+                    <i class="bi bi-list-check"></i> Detalles
+                </a>
+            </div>
+        }
+
+        <div class="rail-group">
+            <div class="rail-group-label">Sistema</div>
+            <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "PruebasPermisos" ? "here" : "")"
+               asp-controller="Home" asp-action="PruebasPermisos">
+                <i class="bi bi-shield-check"></i> Mis Permisos
+            </a>
+            @if (User.IsInRole("Administrador"))
+            {
+                <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "PanelAdministracion" ? "here" : "")"
+                   asp-controller="Home" asp-action="PanelAdministracion">
+                    <i class="bi bi-gear-fill"></i> Panel Admin
+                </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "GenerarDatosMasivos" ? "here" : "")"
+                   asp-controller="Home" asp-action="GenerarDatosMasivos"
+                   title="Generar 500K ventas de prueba">
+                    <i class="bi bi-database-fill-add"></i> Datos Masivos
+                </a>
+            }
+        </div>
+    </nav>
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div class="topbar-crumb">
+            <span>TechStore</span>
+            <i class="bi bi-chevron-right" style="font-size:.7rem;opacity:.4"></i>
+            <strong>@ViewData["Title"]</strong>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+            <div class="topbar-pill">
+                <i class="bi bi-circle-fill" style="font-size:.45rem"></i>
+                PostgreSQL conectado
+            </div>
+            @if (SignInManager.IsSignedIn(User))
+            {
+                var appUser = await UserManager.GetUserAsync(User);
+                var roles   = await UserManager.GetRolesAsync(appUser!);
+                var rolNombre = roles.FirstOrDefault() ?? "Sin rol";
+                <div style="display:flex;align-items:center;gap:8px;background:var(--paper-2);border:1px solid var(--border);border-radius:8px;padding:5px 12px;">
+                    <i class="bi bi-person-circle" style="color:var(--accent)"></i>
+                    <span style="font-size:.8rem;font-weight:600;color:var(--ink);">@(appUser?.NombreCompleto ?? appUser?.Email)</span>
+                    <span style="font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:20px;
+                        @(rolNombre == "Administrador" ? "background:#fef2f2;color:#dc2626" : rolNombre == "Vendedor" ? "background:#eff6ff;color:#2563eb" : "background:var(--green-lt);color:var(--green)")">@rolNombre</span>
+                </div>
+                <form asp-controller="Account" asp-action="Logout" method="post" style="margin:0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" style="display:flex;align-items:center;gap:5px;background:transparent;border:1px solid var(--border);border-radius:8px;padding:5px 12px;font-family:inherit;font-size:.8rem;color:var(--ink-muted);cursor:pointer;transition:all .15s;" onmouseover="this.style.background='#fef2f2';this.style.color='#dc2626'" onmouseout="this.style.background='transparent';this.style.color='var(--ink-muted)'">
+                        <i class="bi bi-box-arrow-right"></i> Salir
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" style="display:flex;align-items:center;gap:5px;background:var(--accent);color:#fff;border-radius:8px;padding:5px 14px;font-size:.8rem;font-weight:600;text-decoration:none;"><i class="bi bi-box-arrow-in-right"></i> Iniciar sesión</a>
+            }
+        </div>
+    </div>
+
+    <!-- MAIN CANVAS -->
+    <div class="canvas">
+        <div class="page">
+            @* ── NOTIFICACIONES ── *@
+            @if (TempData["Success"] != null)
+            {
+                <div class="ts-alert ts-alert-success" id="tsAlert">
+                    <i class="bi bi-check-circle-fill"></i>
+                    @TempData["Success"]
+                    <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;margin-left:auto;color:inherit;font-size:1rem;">&times;</button>
+                </div>
+            }
+            @if (TempData["Error"] != null)
+            {
+                <div class="ts-alert ts-alert-error" id="tsAlert">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    @TempData["Error"]
+                    <button onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;margin-left:auto;color:inherit;font-size:1rem;">&times;</button>
+                </div>
+            }
+            @RenderBody()
+        </div>
+        <div class="foot">
+            &copy; 2026 TechStore — Sistema de Gestión v1.0
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,308 @@
+@model TechStoreMVC.ViewModels.RegisterViewModel
+@{
+    ViewData["Title"] = "Registro de usuario";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] — TechStore</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink: #1a1a2e;
+            --ink-soft: #4a4a6a;
+            --ink-muted: #8888aa;
+            --paper: #fafaf8;
+            --paper-2: #f3f2ee;
+            --border: #e0ddd6;
+            --accent: #e85d35;
+            --accent-dk: #c94a26;
+            --accent-lt: #fdf1ed;
+            --green: #2a9d5c;
+            --green-lt: #edfaf4;
+        }
+
+        body {
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: var(--ink);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(232,93,53,.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(42,157,92,.08) 0%, transparent 50%);
+        }
+
+        .register-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 24px 80px rgba(0,0,0,.35);
+            width: 100%;
+            max-width: 460px;
+            padding: 40px 35px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .brand-dot {
+            width: 42px; height: 42px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -.02em;
+        }
+
+        .brand-sub {
+            font-size: .75rem;
+            color: var(--ink-muted);
+            margin-top: 1px;
+        }
+
+        h1 {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink);
+            letter-spacing: -.02em;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            font-size: .875rem;
+            color: var(--ink-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        label {
+            display: block;
+            font-size: .72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            color: var(--ink-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap i {
+            position: absolute;
+            left: 13px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--ink-muted);
+            font-size: .9rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 13px 10px 38px;
+            font-family: inherit;
+            font-size: .9rem;
+            color: var(--ink);
+            background: var(--paper-2);
+            outline: none;
+            transition: border .15s, box-shadow .15s, background .15s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--accent);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(232,93,53,.12);
+        }
+
+        .input-validation-error { border-color: #dc2626 !important; }
+        .field-validation-error { color: #dc2626; font-size: .78rem; margin-top: 5px; display: block; }
+
+        .btn-register {
+            width: 100%;
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, transform .1s, box-shadow .15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover {
+            background: var(--accent-dk);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(232,93,53,.35);
+        }
+
+        .error-box {
+            background: #fef2f2;
+            border: 1px solid rgba(220,38,38,.2);
+            border-radius: 10px;
+            padding: 12px 16px;
+            color: #dc2626;
+            font-size: .85rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .footer-links {
+            text-align: center;
+            margin-top: 20px;
+            font-size: .875rem;
+            color: var(--ink-soft);
+        }
+
+        .footer-links a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-card">
+        <div class="brand">
+            <div class="brand-dot"><i class="bi bi-cpu-fill"></i></div>
+            <div>
+                <div class="brand-name">TechStore</div>
+                <div class="brand-sub">Sistema de Gestión v1.0</div>
+            </div>
+        </div>
+
+        <h1>Crear cuenta</h1>
+        <p class="subtitle">Regístrate para acceder al sistema</p>
+
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="error-box">
+                <i class="bi bi-exclamation-triangle-fill" style="flex-shrink:0;margin-top:1px"></i>
+                <div>
+                    @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                    {
+                        <div>@error.ErrorMessage</div>
+                    }
+                </div>
+            </div>
+        }
+
+        <form asp-action="Register" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="form-group">
+                <label asp-for="NombreCompleto">Nombre Completo</label>
+                <div class="input-wrap">
+                    <i class="bi bi-person"></i>
+                    <input asp-for="NombreCompleto" type="text" id="registerNombre" placeholder="Tu Nombre Completo" />
+                </div>
+                <span asp-validation-for="NombreCompleto" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Cedula">Cédula</label>
+                <div class="input-wrap">
+                    <i class="bi bi-card-text"></i>
+                    <input asp-for="Cedula" type="text" id="registerCedula" placeholder="Cédula de identidad" />
+                </div>
+                <span asp-validation-for="Cedula" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Telefono">Teléfono</label>
+                <div class="input-wrap">
+                    <i class="bi bi-telephone"></i>
+                    <input asp-for="Telefono" type="text" id="registerTelefono" placeholder="Teléfono de contacto (opcional)" />
+                </div>
+                <span asp-validation-for="Telefono" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Email">Correo electrónico</label>
+                <div class="input-wrap">
+                    <i class="bi bi-envelope"></i>
+                    <input asp-for="Email" type="email" id="registerEmail" placeholder="correo@techstore.com" />
+                </div>
+                <span asp-validation-for="Email" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Password">Contraseña</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock"></i>
+                    <input asp-for="Password" type="password" id="registerPassword" placeholder="Mínimo 8 caracteres" />
+                </div>
+                <span asp-validation-for="Password" class="field-validation-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="ConfirmPassword">Confirmar contraseña</label>
+                <div class="input-wrap">
+                    <i class="bi bi-lock-fill"></i>
+                    <input asp-for="ConfirmPassword" type="password" id="registerConfirm" placeholder="Repite tu contraseña" />
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="field-validation-error"></span>
+            </div>
+
+            <button type="submit" class="btn-register" id="btnRegister">
+                <i class="bi bi-person-plus-fill"></i>
+                Registrar Cuenta
+            </button>
+        </form>
+
+        <div class="footer-links">
+            ¿Ya tienes cuenta? <a asp-action="Login">Inicia sesión aquí</a>
+        </div>
+    </div>
+</body>
+</html>

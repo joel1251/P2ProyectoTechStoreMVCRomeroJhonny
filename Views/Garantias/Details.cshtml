@@ -1,0 +1,71 @@
+@model TechStoreMVC.Models.Garantia
+
+@{
+    ViewData["Title"] = "Detalles de Garantía";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">Detalles de la Garantía</div>
+        <div class="phead-sub">Visualizar información completa y estado</div>
+    </div>
+    <div style="display:flex;gap:10px">
+        @if (User.IsInRole("Administrador") || User.IsInRole("Vendedor"))
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn-main">
+                <i class="bi bi-pencil"></i> Editar
+            </a>
+        }
+        <a asp-action="Index" class="btn-ghost">Volver al listado</a>
+    </div>
+</div>
+
+<div class="form-section">
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label>Código</label>
+            <div class="val mono">#@Model.Id</div>
+        </div>
+
+        <div class="detail-item">
+            <label>Nombre</label>
+            <div class="val" style="font-weight:600">@Model.Nombre</div>
+        </div>
+
+        <div class="detail-item">
+            <label>Duración</label>
+            <div class="val">@Model.Meses meses</div>
+        </div>
+
+        <div class="detail-item">
+            <label>Estado</label>
+            <div class="val">
+                @if (Model.Activo)
+                {
+                    <span class="chip on"><i class="bi bi-check2"></i> Activo</span>
+                }
+                else
+                {
+                    <span class="chip off"><i class="bi bi-x"></i> Inactivo</span>
+                }
+            </div>
+        </div>
+
+        <div class="detail-item">
+            <label>Fecha de Creación</label>
+            <div class="val">@Model.FechaCreacion.ToString("dd/MM/yyyy HH:mm UTC")</div>
+        </div>
+
+        <div class="detail-item">
+            <label>Última Actualización</label>
+            <div class="val">@(Model.FechaActualizacion?.ToString("dd/MM/yyyy HH:mm UTC") ?? "Sin modificaciones")</div>
+        </div>
+    </div>
+
+    <div style="margin-top:24px;border-top:1px solid var(--border);padding-top:18px">
+        <label style="font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);display:block;margin-bottom:6px">Descripción y Condiciones</label>
+        <div class="val" style="background:var(--paper-2);padding:14px;border-radius:8px;font-size:.9rem;color:var(--ink-soft);line-height:1.6">
+            @(string.IsNullOrEmpty(Model.Descripcion) ? "No se agregaron detalles." : Model.Descripcion)
+        </div>
+    </div>
+</div>

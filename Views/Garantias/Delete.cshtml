@@ -1,0 +1,37 @@
+@model TechStoreMVC.Models.Garantia
+
+@{
+    ViewData["Title"] = "Desactivar Garantía";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">Desactivar Garantía</div>
+        <div class="phead-sub">¿Estás seguro de que deseas desactivar esta garantía?</div>
+    </div>
+</div>
+
+<div class="ts-alert ts-alert-error" style="max-width: 600px; margin-bottom: 20px">
+    <i class="bi bi-exclamation-triangle-fill"></i>
+    <div>
+        <strong>Atención:</strong> La desactivación de esta garantía impedirá que sea seleccionada en nuevos productos.
+    </div>
+</div>
+
+<div class="form-section" style="max-width: 600px">
+    <div style="margin-bottom:20px">
+        <div style="font-size:.78rem;font-weight:600;text-transform:uppercase;color:var(--ink-muted)">Nombre</div>
+        <div style="font-size:1.15rem;font-weight:700;color:var(--ink)">@Model.Nombre</div>
+        <div style="font-size:.875rem;color:var(--ink-soft);margin-top:2px">@Model.Meses meses de cobertura</div>
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div style="display:flex;gap:10px">
+            <button type="submit" class="btn-main" style="background:#dc2626">
+                <i class="bi bi-trash"></i> Desactivar
+            </button>
+            <a asp-action="Index" class="btn-ghost">Cancelar</a>
+        </div>
+    </form>
+</div>

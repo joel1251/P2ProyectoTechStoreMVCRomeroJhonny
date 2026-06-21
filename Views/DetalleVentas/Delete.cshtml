@@ -1,0 +1,51 @@
+@model TechStoreMVC.Models.DetalleVenta
+
+@{
+    ViewData["Title"] = "Eliminar Detalle de Venta";
+}
+
+<h1>Eliminar</h1>
+
+<h3>¿Está seguro de que desea eliminar este detalle de venta?</h3>
+<div>
+    <h4>Detalle de Venta</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            ID Venta
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.VentaId)
+        </dd>
+        <dt class="col-sm-2">
+            Producto
+        </dt>
+        <dd class="col-sm-10">
+            @(Model.Producto?.Nombre ?? "—")
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Cantidad)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Cantidad)
+        </dd>
+        <dt class="col-sm-2">
+            Precio Unitario
+        </dt>
+        <dd class="col-sm-10">
+            @Model.PrecioUnitario.ToString("C2")
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Subtotal)
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Subtotal.ToString("C2")
+        </dd>
+    </dl>
+    
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Eliminar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </form>
+</div>

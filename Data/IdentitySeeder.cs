@@ -1,0 +1,128 @@
+using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using TechStoreMVC.Models;
+
+namespace TechStoreMVC.Data
+{
+    public static class IdentitySeeder
+    {
+        public static async Task SeedAsync(IServiceProvider serviceProvider)
+        {
+            var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+            var userManager = serviceProvider.GetRequiredService<UserManager<ApplicationUser>>();
+            var context = serviceProvider.GetRequiredService<AppDbContext>();
+
+            // ── 1. Crear roles ──────────────────────────────────────────────
+            string[] roles = { "Administrador", "Vendedor", "Usuario" };
+            foreach (var rol in roles)
+            {
+                if (!await roleManager.RoleExistsAsync(rol))
+                    await roleManager.CreateAsync(new IdentityRole(rol));
+            }
+
+            // ── 2. Usuarios iniciales ───────────────────────────────────────
+            var usuariosIniciales = new[]
+            {
+                new { Email = "admin@techstore.com",    Password = "Admin@1234",    Rol = "Administrador", Nombre = "Administrador TechStore" },
+                new { Email = "vendedor@techstore.com", Password = "Vendedor@1234", Rol = "Vendedor",      Nombre = "Vendedor TechStore"      },
+                new { Email = "usuario@techstore.com",  Password = "Usuario@1234",  Rol = "Usuario",       Nombre = "Usuario TechStore"        },
+            };
+
+            foreach (var u in usuariosIniciales)
+            {
+                var existente = await userManager.FindByEmailAsync(u.Email);
+                if (existente == null)
+                {
+                    var appUser = new ApplicationUser
+                    {
+                        UserName = u.Email,
+                        Email = u.Email,
+                        NombreCompleto = u.Nombre,
+                        EmailConfirmed = true
+                    };
+                    var resultado = await userManager.CreateAsync(appUser, u.Password);
+                    if (resultado.Succeeded)
+                    {
+                        await userManager.AddToRoleAsync(appUser, u.Rol);
+                        existente = appUser;
+                    }
+                }
+
+                if (existente != null && u.Rol == "Usuario")
+                {
+                    var clienteExistente = await context.Clientes
+                        .IgnoreQueryFilters()
+                        .FirstOrDefaultAsync(c => c.ApplicationUserId == existente.Id);
+                    if (clienteExistente == null)
+                    {
+                        var cliente = new Cliente
+                        {
+                            Nombre = existente.NombreCompleto ?? "Usuario Comprador",
+                            Cedula = "0999999999",
+                            Telefono = "+593-99-999-9999",
+                            Activo = true,
+                            FechaCreacion = DateTime.UtcNow,
+                            ApplicationUserId = existente.Id
+                        };
+                        context.Clientes.Add(cliente);
+                        await context.SaveChangesAsync();
+                    }
+                }
+            }
+
+            // ── 3. Auto-curación de registros existentes (Garantias, MetodosPago y DetalleVentas) ──
+            
+            // Garantía por defecto si no existe
+            var garantiaDefecto = await context.Garantias.IgnoreQueryFilters().FirstOrDefaultAsync();
+            if (garantiaDefecto == null)
+            {
+                garantiaDefecto = new Garantia { Nombre = "Garantía Estándar 12 Meses", Meses = 12, Descripcion = "Garantía por defecto para auto-curación de la base de datos.", Activo = true };
+                context.Garantias.Add(garantiaDefecto);
+                await context.SaveChangesAsync();
+            }
+
+            // Método de pago por defecto si no existe
+            var metodoDefecto = await context.MetodosPago.IgnoreQueryFilters().FirstOrDefaultAsync();
+            if (metodoDefecto == null)
+            {
+                metodoDefecto = new MetodoPago { Nombre = "Efectivo", Activo = true };
+                context.MetodosPago.Add(metodoDefecto);
+                await context.SaveChangesAsync();
+            }
+
+            // Actualizar productos existentes sin GarantiaId
+            var productosSinGarantia = await context.Productos.IgnoreQueryFilters().Where(p => p.GarantiaId == null || p.GarantiaId == 0).ToListAsync();
+            if (productosSinGarantia.Any())
+            {
+                foreach (var p in productosSinGarantia)
+                {
+                    p.GarantiaId = garantiaDefecto.Id;
+                }
+                await context.SaveChangesAsync();
+            }
+
+            // Actualizar ventas existentes sin MetodoPagoId
+            var ventasSinMetodo = await context.Ventas.IgnoreQueryFilters().Where(v => v.MetodoPagoId == null || v.MetodoPagoId == 0).ToListAsync();
+            if (ventasSinMetodo.Any())
+            {
+                foreach (var v in ventasSinMetodo)
+                {
+                    v.MetodoPagoId = metodoDefecto.Id;
+                }
+                await context.SaveChangesAsync();
+            }
+
+            // Actualizar DetalleVentas existentes para poner Activo = true
+            var detallesInactivos = await context.DetalleVentas.IgnoreQueryFilters().Where(d => !d.Activo).ToListAsync();
+            if (detallesInactivos.Any())
+            {
+                foreach (var d in detallesInactivos)
+                {
+                    d.Activo = true;
+                }
+                await context.SaveChangesAsync();
+            }
+        }
+    }
+}

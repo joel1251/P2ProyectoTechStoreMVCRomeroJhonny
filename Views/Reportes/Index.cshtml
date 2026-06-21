@@ -1,0 +1,160 @@
+@{
+    ViewData["Title"] = "Panel de Reportes y Estadísticas";
+    var topClientes = ViewBag.TopClientes as List<TechStoreMVC.Services.TopClienteReporte> ?? new List<TechStoreMVC.Services.TopClienteReporte>();
+    var topProductos = ViewBag.TopProductos as List<TechStoreMVC.Services.TopProductoReporte> ?? new List<TechStoreMVC.Services.TopProductoReporte>();
+    var ventasMensuales = ViewBag.VentasPorMes as List<TechStoreMVC.Services.VentasMensualesReporte> ?? new List<TechStoreMVC.Services.VentasMensualesReporte>();
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">Reportes y Estadísticas</div>
+        <div class="phead-sub">Métricas de negocio generadas en base al historial de ventas en tiempo real</div>
+    </div>
+</div>
+
+<!-- KPI CARDS GRID -->
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:20px;margin-bottom:28px">
+    
+    <!-- CARD 1 -->
+    <div class="panel" style="padding:22px 24px;display:flex;align-items:center;gap:18px">
+        <div style="width:48px;height:48px;border-radius:12px;background:#fef2f2;color:#dc2626;display:flex;align-items:center;justify-content:center;font-size:1.5rem">
+            <i class="bi bi-cash-coin"></i>
+        </div>
+        <div>
+            <div style="font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted)">Total Facturado</div>
+            <div style="font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:2px">@ViewBag.TotalVentas.ToString("C")</div>
+        </div>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="panel" style="padding:22px 24px;display:flex;align-items:center;gap:18px">
+        <div style="width:48px;height:48px;border-radius:12px;background:#eff6ff;color:#2563eb;display:flex;align-items:center;justify-content:center;font-size:1.5rem">
+            <i class="bi bi-calculator"></i>
+        </div>
+        <div>
+            <div style="font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted)">Ticket Promedio</div>
+            <div style="font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:2px">@ViewBag.PromedioVenta.ToString("C")</div>
+        </div>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="panel" style="padding:22px 24px;display:flex;align-items:center;gap:18px">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--green-lt);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:1.5rem">
+            <i class="bi bi-box-seam"></i>
+        </div>
+        <div>
+            <div style="font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted)">Productos Activos</div>
+            <div style="font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:2px">@ViewBag.TotalProductos</div>
+        </div>
+    </div>
+
+    <!-- CARD 4 -->
+    <div class="panel" style="padding:22px 24px;display:flex;align-items:center;gap:18px">
+        <div style="width:48px;height:48px;border-radius:12px;background:var(--amber-lt);color:var(--amber);display:flex;align-items:center;justify-content:center;font-size:1.5rem">
+            <i class="bi bi-people"></i>
+        </div>
+        <div>
+            <div style="font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--ink-muted)">Clientes Registrados</div>
+            <div style="font-size:1.6rem;font-weight:700;color:var(--ink);margin-top:2px">@ViewBag.TotalClientes</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- DETAILED PANELS -->
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px;flex-wrap:wrap">
+
+    <!-- TOP CLIENTES -->
+    <div class="panel" style="padding:24px">
+        <div style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:8px">
+            <i class="bi bi-person-heart" style="color:var(--accent)"></i> Top 5 Clientes con Mayor Consumo
+        </div>
+        @if (!topClientes.Any())
+        {
+            <div class="empty" style="padding:20px">No hay suficientes registros para calcular estadísticas.</div>
+        }
+        else
+        {
+            var maxClienteGasto = topClientes.First().TotalGasto;
+            <div style="display:flex;flex-direction:column;gap:14px">
+                @foreach (var c in topClientes)
+                {
+                    var pct = maxClienteGasto > 0 ? (int)(c.TotalGasto * 100 / maxClienteGasto) : 0;
+                    <div>
+                        <div style="display:flex;justify-content:between;font-size:.875rem;margin-bottom:4px">
+                            <span style="font-weight:600">@c.Cliente</span>
+                            <span style="margin-left:auto;font-weight:700">@c.TotalGasto.ToString("C") <span style="font-weight:400;color:var(--ink-muted);font-size:.75rem">(@c.VentasCount vtas)</span></span>
+                        </div>
+                        <div style="width:100%;height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden">
+                            <div style="width:@(pct)%;height:100%;background:var(--accent);border-radius:4px"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+    <!-- TOP PRODUCTOS -->
+    <div class="panel" style="padding:24px">
+        <div style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:8px">
+            <i class="bi bi-star-fill" style="color:var(--amber)"></i> Top 5 Productos Más Vendidos
+        </div>
+        @if (!topProductos.Any())
+        {
+            <div class="empty" style="padding:20px">No hay suficientes registros para calcular estadísticas.</div>
+        }
+        else
+        {
+            var maxProdCant = topProductos.First().CantidadVendida;
+            <div style="display:flex;flex-direction:column;gap:14px">
+                @foreach (var p in topProductos)
+                {
+                    var pct = maxProdCant > 0 ? (int)(p.CantidadVendida * 100 / maxProdCant) : 0;
+                    <div>
+                        <div style="display:flex;justify-content:between;font-size:.875rem;margin-bottom:4px">
+                            <span style="font-weight:600">@p.Producto</span>
+                            <span style="margin-left:auto;font-weight:700">@p.CantidadVendida <span style="font-weight:400;color:var(--ink-muted);font-size:.75rem">uds</span> &mdash; @p.TotalRecaudado.ToString("C")</span>
+                        </div>
+                        <div style="width:100%;height:8px;background:var(--paper-2);border-radius:4px;overflow:hidden">
+                            <div style="width:@(pct)%;height:100%;background:var(--green);border-radius:4px"></div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+
+</div>
+
+<!-- HISTORIAL DE VENTAS MENSUALES -->
+<div class="panel" style="padding:24px">
+    <div style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:18px;display:flex;align-items:center;gap:8px">
+        <i class="bi bi-graph-up-arrow" style="color:#2563eb"></i> Ventas Mensuales (Últimos 12 Meses)
+    </div>
+    @if (!ventasMensuales.Any())
+    {
+        <div class="empty" style="padding:20px">No hay suficientes ventas mensuales registradas.</div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mes/Año</th>
+                    <th>Cantidad de Ventas</th>
+                    <th style="text-align:right">Total Recaudado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in ventasMensuales)
+                {
+                    <tr>
+                        <td style="font-weight:600">@item.Mes</td>
+                        <td>@item.VentasCount transacciones</td>
+                        <td style="font-weight:700;text-align:right;color:var(--green)">@item.TotalRecaudado.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

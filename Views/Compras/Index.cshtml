@@ -1,0 +1,70 @@
+@model IEnumerable<TechStoreMVC.Models.Venta>
+@{
+    ViewData["Title"] = "Mis Compras";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">
+            <i class="bi bi-bag-check" style="color:var(--accent);margin-right:8px"></i>Mis Compras
+        </div>
+        <div class="phead-sub">Historial de transacciones de tecnología registradas a tu cuenta</div>
+    </div>
+    <a asp-controller="Tienda" asp-action="Index" class="btn-main">
+        <i class="bi bi-shop"></i> Ir a la Tienda
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="panel empty">
+        <i class="bi bi-bag-x empty-icon" style="color: var(--ink-soft);"></i>
+        <h3 style="font-weight: 700; color: var(--ink); margin-bottom: 6px;">No tienes compras registradas</h3>
+        <p style="margin-bottom: 20px;">Cuando realices tu primer pedido, aparecerá en esta sección de forma automática.</p>
+        <a asp-controller="Tienda" asp-action="Index" class="btn-main">
+            <i class="bi bi-shop"></i> Explorar Catálogo
+        </a>
+    </div>
+}
+else
+{
+    <div class="panel">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Fecha y Hora</th>
+                    <th style="width: 180px;">Nro. Comprobante</th>
+                    <th>Método de Pago</th>
+                    <th style="text-align: right;">Total General</th>
+                    <th style="width: 80px; text-align: center;">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var compra in Model)
+                {
+                    <tr>
+                        <td style="font-weight: 600;">
+                            @compra.FechaVenta.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")
+                        </td>
+                        <td class="mono" style="font-weight: 700;">
+                            #@compra.Id
+                        </td>
+                        <td>
+                            <span class="chip cat">
+                                @(compra.MetodoPago?.Nombre ?? "Efectivo")
+                            </span>
+                        </td>
+                        <td style="text-align: right; font-weight: 800; color: var(--ink);">
+                            $@compra.Total.ToString("N2")
+                        </td>
+                        <td style="text-align: center;">
+                            <a asp-action="Details" asp-route-id="@compra.Id" class="btn-icon view" title="Ver Detalle de Compra">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

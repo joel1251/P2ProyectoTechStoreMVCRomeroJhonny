@@ -1,0 +1,194 @@
+@model IEnumerable<TechStoreMVC.Models.Producto>
+@{
+    ViewData["Title"] = "Tienda Tecnológica";
+    var categorias = ViewBag.Categorias as IEnumerable<TechStoreMVC.Models.Categoria>;
+    int paginaActual = ViewBag.PaginaActual;
+    int totalPaginas = ViewBag.TotalPaginas;
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title">
+            <i class="bi bi-shop" style="color:var(--accent);margin-right:8px"></i>Catálogo de Productos
+        </div>
+        <div class="phead-sub">Encuentra la mejor tecnología con cobertura de garantía local</div>
+    </div>
+    <a asp-controller="Carrito" asp-action="Index" class="btn-main" style="background:#2563eb">
+        <i class="bi bi-cart3"></i> Ver Carrito
+    </a>
+</div>
+
+<!-- Filtros y Búsqueda -->
+<div class="search-strip" style="gap: 16px; flex-wrap: wrap;">
+    <form method="get" asp-action="Index" style="display: flex; gap: 12px; flex: 1; flex-wrap: wrap; margin: 0; width: 100%;">
+        <div class="sfield" style="max-width: none; flex: 1;">
+            <i class="bi bi-search"></i>
+            <input type="text" name="buscar" value="@ViewBag.Buscar" placeholder="Buscar por nombre de producto o categoría..." />
+        </div>
+        <input type="hidden" name="categoriaId" value="@ViewBag.CategoriaId" />
+        <button type="submit" class="btn-main">
+            <i class="bi bi-filter"></i> Buscar
+        </button>
+        @if (!string.IsNullOrEmpty(ViewBag.Buscar) || ViewBag.CategoriaId != null)
+        {
+            <a asp-action="Index" class="btn-ghost">
+                Limpiar Filtros
+            </a>
+        }
+    </form>
+</div>
+
+<div class="row">
+    <!-- Sidebar de Categorías -->
+    <div class="col-md-3 mb-4">
+        <div class="panel" style="padding: 18px;">
+            <h4 style="font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-muted); margin-bottom: 14px;">
+                Categorías
+            </h4>
+            <div style="display: flex; flex-direction: column; gap: 4px;">
+                <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" 
+                   style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: .88rem; font-weight: 500;
+                   @(ViewBag.CategoriaId == null ? "background: var(--accent-lt); color: var(--accent);" : "color: var(--ink-soft);")">
+                    <span>Todos los Productos</span>
+                </a>
+                @if (categorias != null)
+                {
+                    foreach (var cat in categorias)
+                    {
+                        <a asp-action="Index" asp-route-categoriaId="@cat.Id" asp-route-buscar="@ViewBag.Buscar"
+                           style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: .88rem; font-weight: 500;
+                           @(ViewBag.CategoriaId == cat.Id ? "background: var(--accent-lt); color: var(--accent);" : "color: var(--ink-soft);")">
+                            <span>@cat.Nombre</span>
+                        </a>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Grilla de Productos -->
+    <div class="col-md-9">
+        @if (!Model.Any())
+        {
+            <div class="panel empty">
+                <i class="bi bi-box-seam empty-icon"></i>
+                <h3 style="font-weight: 700; color: var(--ink); margin-bottom: 6px;">No se encontraron productos</h3>
+                <p>Prueba ajustando los criterios de búsqueda o seleccionando otra categoría.</p>
+            </div>
+        }
+        else
+        {
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; margin-bottom: 24px;">
+                @foreach (var prod in Model)
+                {
+                    <div class="panel" style="display: flex; flex-direction: column; height: 100%; transition: transform .15s, box-shadow .15s; background: #fff;" 
+                         onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 30px rgba(0,0,0,0.08)';"
+                         onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='var(--shadow)';">
+                        
+                        <div style="padding: 20px; flex: 1; display: flex; flex-direction: column;">
+                            <!-- Categoría Badge -->
+                            <div style="margin-bottom: 8px;">
+                                <span class="chip cat">@prod.Categoria?.Nombre</span>
+                            </div>
+
+                            <!-- Nombre -->
+                            <h3 style="font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 8px; line-height: 1.4; flex: 1;">
+                                @prod.Nombre
+                            </h3>
+
+                            <!-- Stock Status -->
+                            <div style="margin-bottom: 16px;">
+                                @if (prod.Stock <= 0)
+                                {
+                                    <span class="chip off"><i class="bi bi-x-circle-fill"></i> Agotado</span>
+                                }
+                                else if (prod.Stock <= 10)
+                                {
+                                    <span class="chip warn"><i class="bi bi-exclamation-circle-fill"></i> Solo @prod.Stock uds.</span>
+                                }
+                                else
+                                {
+                                    <span class="chip on"><i class="bi bi-check-circle-fill"></i> Stock: @prod.Stock</span>
+                                }
+                            </div>
+
+                            <!-- Precio -->
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto;">
+                                <div>
+                                    <span style="font-size: .7rem; font-weight: 600; text-transform: uppercase; color: var(--ink-muted); display: block;">Precio</span>
+                                    <span style="font-size: 1.3rem; font-weight: 800; color: var(--ink); letter-spacing: -.02em;">$@prod.Precio.ToString("N2")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Acciones Tarjeta -->
+                        <div style="padding: 14px 20px; background: var(--paper-2); border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: space-between; align-items: center;">
+                            <a asp-action="Details" asp-route-id="@prod.Id" class="btn-ghost" style="padding: 6px 12px; font-size: .8rem;">
+                                Detalle
+                            </a>
+                            
+                            @if (prod.Stock > 0)
+                            {
+                                <form asp-controller="Carrito" asp-action="Agregar" method="post" style="margin: 0; display: inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="productoId" value="@prod.Id" />
+                                    <input type="hidden" name="cantidad" value="1" />
+                                    <button type="submit" class="btn-main" style="padding: 6px 12px; font-size: .8rem;">
+                                        <i class="bi bi-cart-plus"></i> Agregar
+                                    </button>
+                                </form>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Paginación -->
+            @if (totalPaginas > 1)
+            {
+                <div class="panel">
+                    <div class="pager">
+                        <span class="pager-info">
+                            Página <strong>@paginaActual</strong> de <strong>@totalPaginas</strong>
+                        </span>
+                        <div class="pager-nav">
+                            @if (paginaActual > 1)
+                            {
+                                <a asp-action="Index" asp-route-pagina="@(paginaActual - 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">
+                                    <i class="bi bi-chevron-left"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="off"><i class="bi bi-chevron-left"></i></span>
+                            }
+
+                            @for (int i = 1; i <= totalPaginas; i++)
+                            {
+                                if (i == paginaActual)
+                                {
+                                    <span class="cur">@i</span>
+                                }
+                                else
+                                {
+                                    <a asp-action="Index" asp-route-pagina="@i" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">@i</a>
+                                }
+                            }
+
+                            @if (paginaActual < totalPaginas)
+                            {
+                                <a asp-action="Index" asp-route-pagina="@(paginaActual + 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">
+                                    <i class="bi bi-chevron-right"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="off"><i class="bi bi-chevron-right"></i></span>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

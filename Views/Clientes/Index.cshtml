@@ -1,0 +1,86 @@
+@model IEnumerable<TechStoreMVC.Models.Cliente>
+@{ ViewData["Title"] = "Clientes"; }
+
+<div class="phead">
+    <div>
+        <div class="phead-title">Clientes</div>
+        <div class="phead-sub">@ViewBag.TotalRegistros registro(s)</div>
+    </div>
+    <a asp-action="Create" class="btn-main"><i class="bi bi-plus"></i> Nuevo cliente</a>
+</div>
+
+<div class="search-strip">
+    <form asp-action="Index" method="get" style="display:flex;gap:10px;align-items:center;flex:1;flex-wrap:wrap">
+        <div class="sfield">
+            <i class="bi bi-search"></i>
+            <input type="text" name="buscar" value="@ViewBag.Buscar" placeholder="Buscar por nombre, cédula o teléfono…" />
+        </div>
+        <button type="submit" class="btn-main" style="padding:7px 16px"><i class="bi bi-funnel"></i> Filtrar</button>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.Buscar as string))
+        { <a asp-action="Index" class="btn-ghost"><i class="bi bi-x"></i> Limpiar</a> }
+    </form>
+</div>
+
+<div class="panel">
+    @if (!Model.Any())
+    {
+        <div class="empty"><i class="bi bi-people empty-icon"></i><p>No se encontraron clientes.</p></div>
+    }
+    else
+    {
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th style="width:48px">#</th>
+                    <th>Nombre</th>
+                    <th>Cédula</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Registro</th>
+                    <th style="text-align:right;width:110px">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td class="mono">@item.Id</td>
+                        <td style="font-weight:600">@item.Nombre</td>
+                        <td class="mono">@item.Cedula</td>
+                        <td class="muted">@(item.Telefono ?? "—")</td>
+                        <td>
+                            @if (item.Activo) { <span class="chip on"><i class="bi bi-check2"></i> Activo</span> }
+                            else { <span class="chip off"><i class="bi bi-x"></i> Inactivo</span> }
+                        </td>
+                        <td class="muted" style="font-size:.82rem">@item.FechaCreacion.ToString("dd/MM/yyyy")</td>
+                        <td>
+                            <div style="display:flex;gap:5px;justify-content:flex-end">
+                                <a asp-action="Details" asp-route-id="@item.Id" class="btn-icon view"><i class="bi bi-eye"></i></a>
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn-icon edit"><i class="bi bi-pencil"></i></a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn-icon del"><i class="bi bi-trash"></i></a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if (ViewBag.TotalPaginas > 1)
+        {
+            <div class="pager">
+                <span class="pager-info">Página @ViewBag.PaginaActual de @ViewBag.TotalPaginas</span>
+                <div class="pager-nav">
+                    @if (ViewBag.PaginaActual > 1) { <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-pagina="@(ViewBag.PaginaActual - 1)"><i class="bi bi-chevron-left"></i></a> }
+                    else { <span class="off"><i class="bi bi-chevron-left"></i></span> }
+                    @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                    {
+                        if (i == ViewBag.PaginaActual) { <span class="cur">@i</span> }
+                        else if (i == 1 || i == ViewBag.TotalPaginas || Math.Abs(i - (int)ViewBag.PaginaActual) <= 1) { <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-pagina="@i">@i</a> }
+                        else if (Math.Abs(i - (int)ViewBag.PaginaActual) == 2) { <span style="border:none;color:var(--ink-muted)">…</span> }
+                    }
+                    @if (ViewBag.PaginaActual < ViewBag.TotalPaginas) { <a asp-action="Index" asp-route-buscar="@ViewBag.Buscar" asp-route-pagina="@(ViewBag.PaginaActual + 1)"><i class="bi bi-chevron-right"></i></a> }
+                    else { <span class="off"><i class="bi bi-chevron-right"></i></span> }
+                </div>
+            </div>
+        }
+    }
+</div>
