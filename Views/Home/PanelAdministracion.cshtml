@@ -62,6 +62,22 @@
             <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">CRUD completo</div>
         </div>
     </a>
+    <a asp-controller="Reportes" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s; background:#eff6ff" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">📊</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Estadísticas</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Reportes</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">KPIs y Exportación</div>
+        </div>
+    </a>
+    <a asp-controller="MovimientosInventario" asp-action="Index" style="text-decoration:none">
+        <div class="panel" style="padding:22px 24px;cursor:pointer;transition:transform .15s,box-shadow .15s; background:var(--green-lt)" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='0 8px 24px rgba(0,0,0,.1)'" onmouseout="this.style.transform='none';this.style.boxShadow=''">
+            <div style="font-size:1.6rem;margin-bottom:10px">📦</div>
+            <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin-bottom:4px">Inventario</div>
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink)">Historial</div>
+            <div style="font-size:.75rem;color:var(--ink-muted);margin-top:4px">Entradas y Salidas</div>
+        </div>
+    </a>
 </div>
 
 <!-- Matriz de permisos -->

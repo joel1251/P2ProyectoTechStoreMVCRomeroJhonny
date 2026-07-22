@@ -5,10 +5,18 @@
     var ventasMensuales = ViewBag.VentasPorMes as List<TechStoreMVC.Services.VentasMensualesReporte> ?? new List<TechStoreMVC.Services.VentasMensualesReporte>();
 }
 
-<div class="phead">
+<div class="phead" style="display:flex; justify-content:space-between; align-items:flex-start;">
     <div>
         <div class="phead-title">Reportes y Estadísticas</div>
         <div class="phead-sub">Métricas de negocio generadas en base al historial de ventas en tiempo real</div>
+    </div>
+    <div style="display:flex; gap:10px;">
+        <a asp-action="ExportarCsv" class="btn-main" style="background:#10b981;">
+            <i class="bi bi-file-earmark-excel"></i> Exportar a Excel
+        </a>
+        <button onclick="window.print()" class="btn-main" style="background:#f43f5e;">
+            <i class="bi bi-file-earmark-pdf"></i> Exportar a PDF
+        </button>
     </div>
 </div>
 

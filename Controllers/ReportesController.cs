@@ -43,5 +43,21 @@ namespace TechStoreMVC.Controllers
 
             return View();
         }
+
+        public async Task<IActionResult> ExportarCsv()
+        {
+            var topProductos = await _reporteService.GetTopProductosAsync(10);
+            
+            var builder = new System.Text.StringBuilder();
+            builder.AppendLine("Producto,Cantidad Vendida,Total Recaudado");
+            
+            foreach (var prod in topProductos)
+            {
+                builder.AppendLine($"{prod.Producto},{prod.CantidadVendida},{prod.TotalRecaudado}");
+            }
+            
+            var data = System.Text.Encoding.UTF8.GetBytes(builder.ToString());
+            return File(data, "text/csv", $"ReporteProductos_{DateTime.Now:yyyyMMdd_HHmm}.csv");
+        }
     }
 }
