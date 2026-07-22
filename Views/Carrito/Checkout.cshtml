@@ -53,7 +53,7 @@
                 Método de Pago
             </h3>
 
-            <form asp-action="ConfirmarCheckout" method="post" id="checkoutForm" onsubmit="deshabilitarBoton()">
+            <form asp-controller="Pasarela" asp-action="Index" method="post" id="checkoutForm" onsubmit="deshabilitarBoton()">
                 @Html.AntiForgeryToken()
 
                 <div class="form-row">

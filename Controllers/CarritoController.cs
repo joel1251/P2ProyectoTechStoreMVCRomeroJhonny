@@ -295,6 +295,19 @@ namespace TechStoreMVC.Controllers
                             FechaCreacion = DateTime.UtcNow
                         };
                         detalles.Add(detalle);
+
+                        // Registrar Movimiento de Inventario
+                        var movimiento = new MovimientoInventario
+                        {
+                            ProductoId = item.ProductoId,
+                            Cantidad = item.Cantidad,
+                            TipoMovimiento = "Salida",
+                            Motivo = "Venta a cliente",
+                            ReferenciaId = venta.Id,
+                            FechaCreacion = DateTime.UtcNow,
+                            Activo = true
+                        };
+                        _context.MovimientosInventario.Add(movimiento);
                     }
 
                     await _context.DetalleVentas.AddRangeAsync(detalles);
