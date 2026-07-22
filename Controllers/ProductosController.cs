@@ -10,7 +10,7 @@ using TechStoreMVC.Models;
 
 namespace TechStoreMVC.Controllers
 {
-    [Authorize]
+    [Authorize(Roles = "Administrador,Supervisor,Vendedor")]
     public class ProductosController : Controller
     {
         private readonly AppDbContext _context;

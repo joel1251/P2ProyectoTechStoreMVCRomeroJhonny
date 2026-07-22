@@ -191,6 +191,30 @@
             box-shadow: 0 6px 20px rgba(232,93,53,.35);
         }
 
+        .btn-google {
+            width: 100%;
+            background: #fff;
+            color: var(--ink);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 13px;
+            font-family: inherit;
+            font-size: .95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .15s, border-color .15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .btn-google:hover {
+            background: var(--paper-2);
+            border-color: var(--ink-muted);
+        }
+
         .error-box {
             background: #fef2f2;
             border: 1px solid rgba(220,38,38,.2);
@@ -267,6 +291,18 @@
                 Iniciar sesión
             </button>
         </form>
+
+        <form asp-action="ExternalLogin" asp-route-returnUrl="@Model?.ReturnUrl" method="post" style="margin-top: 10px;">
+            <input type="hidden" name="provider" value="Google" />
+            <button type="submit" class="btn-google">
+                <i class="bi bi-google" style="color: #ea4335;"></i>
+                Continuar con Google
+            </button>
+        </form>
+
+        <div style="text-align:center;margin-top:20px;font-size:.875rem;color:var(--ink-soft);">
+            <a asp-action="ForgotPassword" style="color:var(--ink-muted);font-weight:500;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">¿Olvidaste tu contraseña?</a>
+        </div>
 
         <div style="text-align:center;margin-top:20px;font-size:.875rem;color:var(--ink-soft);">
             ¿No tienes cuenta? <a asp-action="Register" style="color:var(--accent);font-weight:600;text-decoration:none;" onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">Regístrate aquí</a>

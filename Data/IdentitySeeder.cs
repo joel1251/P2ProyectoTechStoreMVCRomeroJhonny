@@ -14,7 +14,7 @@ namespace TechStoreMVC.Data
             var context = serviceProvider.GetRequiredService<AppDbContext>();
 
             // ── 1. Crear roles ──────────────────────────────────────────────
-            string[] roles = { "Administrador", "Vendedor", "Usuario" };
+            string[] roles = { "Administrador", "Supervisor", "Vendedor", "Cliente", "Consulta" };
             foreach (var rol in roles)
             {
                 if (!await roleManager.RoleExistsAsync(rol))
@@ -26,7 +26,7 @@ namespace TechStoreMVC.Data
             {
                 new { Email = "admin@techstore.com",    Password = "Admin@1234",    Rol = "Administrador", Nombre = "Administrador TechStore" },
                 new { Email = "vendedor@techstore.com", Password = "Vendedor@1234", Rol = "Vendedor",      Nombre = "Vendedor TechStore"      },
-                new { Email = "usuario@techstore.com",  Password = "Usuario@1234",  Rol = "Usuario",       Nombre = "Usuario TechStore"        },
+                new { Email = "cliente@techstore.com",  Password = "Cliente@1234",  Rol = "Cliente",       Nombre = "Cliente TechStore"        },
             };
 
             foreach (var u in usuariosIniciales)
@@ -49,7 +49,7 @@ namespace TechStoreMVC.Data
                     }
                 }
 
-                if (existente != null && u.Rol == "Usuario")
+                if (existente != null && u.Rol == "Cliente")
                 {
                     var clienteExistente = await context.Clientes
                         .IgnoreQueryFilters()
