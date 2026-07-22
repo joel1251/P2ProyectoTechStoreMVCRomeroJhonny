@@ -621,6 +621,10 @@
                    asp-controller="Garantias" asp-action="Index">
                     <i class="bi bi-shield-check"></i> Garantías
                 </a>
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "MovimientosInventario" ? "here" : "")"
+                   asp-controller="MovimientosInventario" asp-action="Index">
+                    <i class="bi bi-boxes"></i> Inventario
+                </a>
             </div>
 
             <div class="rail-group">

@@ -27,6 +27,8 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
 
     public DbSet<MetodoPago> MetodosPago { get; set; }
 
+    public DbSet<MovimientoInventario> MovimientosInventario { get; set; }
+
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -40,6 +42,7 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
         builder.Entity<DetalleVenta>().HasQueryFilter(e => e.Activo);
         builder.Entity<Garantia>().HasQueryFilter(e => e.Activo);
         builder.Entity<MetodoPago>().HasQueryFilter(e => e.Activo);
+        builder.Entity<MovimientoInventario>().HasQueryFilter(e => e.Activo);
     }
 
     public override int SaveChanges()

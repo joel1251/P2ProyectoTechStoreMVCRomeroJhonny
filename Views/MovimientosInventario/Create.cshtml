@@ -1,0 +1,59 @@
+@model TechStoreMVC.Models.MovimientoInventario
+@{
+    ViewData["Title"] = "Registrar Movimiento";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h3 class="mb-4">Registrar Movimiento de Inventario</h3>
+
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ProductoId" class="form-label">Producto</label>
+                            <select asp-for="ProductoId" class="form-select" asp-items="ViewBag.ProductoId">
+                                <option value="">Seleccione un producto...</option>
+                            </select>
+                            <span asp-validation-for="ProductoId" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TipoMovimiento" class="form-label">Tipo de Movimiento</label>
+                                <select asp-for="TipoMovimiento" class="form-select">
+                                    <option value="Entrada">Entrada (+)</option>
+                                    <option value="Salida">Salida (-)</option>
+                                </select>
+                                <span asp-validation-for="TipoMovimiento" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Cantidad" class="form-label">Cantidad</label>
+                                <input asp-for="Cantidad" type="number" class="form-control" min="1" value="1" />
+                                <span asp-validation-for="Cantidad" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Motivo" class="form-label">Motivo</label>
+                            <input asp-for="Motivo" class="form-control" placeholder="Ej: Ajuste de inventario, Devolución..." />
+                            <span asp-validation-for="Motivo" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar Movimiento</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

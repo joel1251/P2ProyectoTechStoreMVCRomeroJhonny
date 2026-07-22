@@ -25,6 +25,14 @@
             <i class="bi bi-search"></i>
             <input type="text" name="buscar" value="@ViewBag.Buscar" placeholder="Buscar por nombre de producto o categoría..." />
         </div>
+        <div class="sfield" style="max-width: 200px;">
+            <select name="orden" style="border: none; outline: none; background: transparent; width: 100%; color: var(--ink); font-family: inherit;">
+                <option value="nombre_asc" selected="@(ViewBag.Orden == "nombre_asc" || ViewBag.Orden == null)">A-Z</option>
+                <option value="nombre_desc" selected="@(ViewBag.Orden == "nombre_desc")">Z-A</option>
+                <option value="precio_asc" selected="@(ViewBag.Orden == "precio_asc")">Precio: Menor a Mayor</option>
+                <option value="precio_desc" selected="@(ViewBag.Orden == "precio_desc")">Precio: Mayor a Menor</option>
+            </select>
+        </div>
         <input type="hidden" name="categoriaId" value="@ViewBag.CategoriaId" />
         <button type="submit" class="btn-main">
             <i class="bi bi-filter"></i> Buscar
@@ -55,7 +63,7 @@
                 {
                     foreach (var cat in categorias)
                     {
-                        <a asp-action="Index" asp-route-categoriaId="@cat.Id" asp-route-buscar="@ViewBag.Buscar"
+                        <a asp-action="Index" asp-route-categoriaId="@cat.Id" asp-route-buscar="@ViewBag.Buscar" asp-route-orden="@ViewBag.Orden"
                            style="display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 6px; text-decoration: none; font-size: .88rem; font-weight: 500;
                            @(ViewBag.CategoriaId == cat.Id ? "background: var(--accent-lt); color: var(--accent);" : "color: var(--ink-soft);")">
                             <span>@cat.Nombre</span>
@@ -154,7 +162,7 @@
                         <div class="pager-nav">
                             @if (paginaActual > 1)
                             {
-                                <a asp-action="Index" asp-route-pagina="@(paginaActual - 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">
+                                <a asp-action="Index" asp-route-pagina="@(paginaActual - 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId" asp-route-orden="@ViewBag.Orden">
                                     <i class="bi bi-chevron-left"></i>
                                 </a>
                             }
@@ -171,13 +179,13 @@
                                 }
                                 else
                                 {
-                                    <a asp-action="Index" asp-route-pagina="@i" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">@i</a>
+                                    <a asp-action="Index" asp-route-pagina="@i" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId" asp-route-orden="@ViewBag.Orden">@i</a>
                                 }
                             }
 
                             @if (paginaActual < totalPaginas)
                             {
-                                <a asp-action="Index" asp-route-pagina="@(paginaActual + 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId">
+                                <a asp-action="Index" asp-route-pagina="@(paginaActual + 1)" asp-route-buscar="@ViewBag.Buscar" asp-route-categoriaId="@ViewBag.CategoriaId" asp-route-orden="@ViewBag.Orden">
                                     <i class="bi bi-chevron-right"></i>
                                 </a>
                             }

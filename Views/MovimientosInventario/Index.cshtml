@@ -1,0 +1,117 @@
+@model IEnumerable<TechStoreMVC.Models.MovimientoInventario>
+@{
+    ViewData["Title"] = "Historial de Movimientos";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-clock-history"></i> Historial de Movimientos</h2>
+        <a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg"></i> Registrar Movimiento</a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <form asp-action="Index" method="get" class="row g-3">
+                <div class="col-md-5">
+                    <label class="form-label">Producto</label>
+                    <select name="productoId" class="form-select" onchange="this.form.submit()">
+                        <option value="">Todos los productos</option>
+                        @foreach (var prod in ViewBag.Productos)
+                        {
+                            <option value="@prod.Id" selected="@(ViewBag.ProductoId == prod.Id)">@prod.Nombre</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Tipo de Movimiento</label>
+                    <select name="tipo" class="form-select" onchange="this.form.submit()">
+                        <option value="">Todos</option>
+                        <option value="Entrada" selected="@(ViewBag.Tipo == "Entrada")">Entradas</option>
+                        <option value="Salida" selected="@(ViewBag.Tipo == "Salida")">Salidas</option>
+                    </select>
+                </div>
+                <div class="col-md-3 d-flex align-items-end">
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100">Limpiar Filtros</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto</th>
+                        <th>Tipo</th>
+                        <th>Cantidad</th>
+                        <th>Motivo</th>
+                        <th>Ref. ID</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@item.FechaCreacion.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <strong>@item.Producto?.Nombre</strong>
+                            </td>
+                            <td>
+                                @if (item.TipoMovimiento == "Entrada")
+                                {
+                                    <span class="badge bg-success">@item.TipoMovimiento</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">@item.TipoMovimiento</span>
+                                }
+                            </td>
+                            <td>
+                                @if (item.TipoMovimiento == "Entrada")
+                                {
+                                    <span class="text-success">+@item.Cantidad</span>
+                                }
+                                else
+                                {
+                                    <span class="text-danger">-@item.Cantidad</span>
+                                }
+                            </td>
+                            <td>@item.Motivo</td>
+                            <td>@(item.ReferenciaId?.ToString() ?? "-")</td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">No se encontraron movimientos.</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @if (ViewBag.TotalPaginas > 1)
+    {
+        <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+                {
+                    <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                        <a class="page-link" asp-action="Index" asp-route-pagina="@i" asp-route-productoId="@ViewBag.ProductoId" asp-route-tipo="@ViewBag.Tipo">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
