@@ -152,15 +152,27 @@ else
             {
                 <!-- DOBLE CONFIRMACIÓN CHECKBOXES -->
                 <div style="margin-bottom:20px;display:flex;flex-direction:column;gap:12px;background:rgba(220,38,38,0.02);padding:16px;border-radius:10px;border:1px solid rgba(220,38,38,0.08)">
-                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--ink-soft);cursor:pointer">
-                        <input type="checkbox" name="confirmarBorrado" id="checkBorrado" value="true" onchange="validarDobleConfirmacion()" style="width:16px;height:16px;margin-top:2px;cursor:pointer" />
-                        <span>Entiendo que se **vaciarán por completo** todas las tablas de negocio actuales antes de la nueva carga.</span>
-                    </label>
-                    <label style="display:flex;align-items:flex-start;gap:10px;font-size:.85rem;color:var(--ink-soft);cursor:pointer">
-                        <input type="checkbox" name="confirmarRegeneracion" id="checkRegen" value="true" onchange="validarDobleConfirmacion()" style="width:16px;height:16px;margin-top:2px;cursor:pointer" />
-                        <span>Confirmo que deseo iniciar la generación y siembra de 500.000 nuevas transacciones realistas.</span>
-                    </label>
-                </div>
+                    <div style="background:#fff;border:1px solid #d1d5db;padding:14px 18px;border-radius:6px;display:flex;align-items:center;gap:12px">
+                <input type="checkbox" name="confirmarBorrado" id="confirmarBorrado" value="true" style="width:18px;height:18px;accent-color:#e85d35;cursor:pointer">
+                <label for="confirmarBorrado" style="font-size:.9rem;font-weight:500;color:#374151;cursor:pointer">
+                    Entiendo que <strong>todos los registros actuales serán eliminados permanentemente</strong>.
+                </label>
+            </div>
+
+            <div style="background:#fff;border:1px solid #d1d5db;padding:14px 18px;border-radius:6px;display:flex;align-items:center;gap:12px;margin-bottom:18px">
+                <input type="checkbox" name="confirmarRegeneracion" id="confirmarRegeneracion" value="true" style="width:18px;height:18px;accent-color:#e85d35;cursor:pointer">
+                <label for="confirmarRegeneracion" style="font-size:.9rem;font-weight:500;color:#374151;cursor:pointer">
+                    Confirmar la <strong>regeneración masiva de datos (1M+ registros)</strong>.
+                </label>
+            </div>
+            
+            <div style="background:#eff6ff;border:1px solid #93c5fd;padding:14px 18px;border-radius:6px;display:flex;align-items:center;gap:12px;margin-bottom:18px">
+                <input type="checkbox" name="modoPrueba" id="modoPrueba" value="true" style="width:18px;height:18px;cursor:pointer">
+                <label for="modoPrueba" style="font-size:.9rem;font-weight:600;color:#1e3a8a;cursor:pointer">
+                    Ejecutar en Modo Prueba (Aprox. 1,000 ventas, para verificación rápida).
+                </label>
+            </div>
+            </div>
                 
                 <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
                     <div style="flex:1;min-width:220px">

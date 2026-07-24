@@ -632,6 +632,22 @@
           }
         }
       },
+      "Microsoft.AspNetCore.Authentication.Google/10.0.10": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Microsoft.AspNetCore.Authentication.Google.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Microsoft.AspNetCore.Authentication.Google.dll": {
+            "related": ".xml"
+          }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
+      },
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.0": {
         "type": "package",
         "dependencies": {
@@ -3161,6 +3177,22 @@
         "lib/netstandard1.0/zh-Hant/Humanizer.resources.dll",
         "lib/netstandard2.0/zh-Hant/Humanizer.resources.dll",
         "logo.png"
+      ]
+    },
+    "Microsoft.AspNetCore.Authentication.Google/10.0.10": {
+      "sha512": "9jjUYgbZE7z9YSNpgYbU5L6cUHHhzfT6RUT00euTXA3HAxo5nJjqc2YTx1qj2Z+f30fVmjx9uG3YgISw5oMC2w==",
+      "type": "package",
+      "path": "microsoft.aspnetcore.authentication.google/10.0.10",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "Icon.png",
+        "PACKAGE.md",
+        "THIRD-PARTY-NOTICES.TXT",
+        "lib/net10.0/Microsoft.AspNetCore.Authentication.Google.dll",
+        "lib/net10.0/Microsoft.AspNetCore.Authentication.Google.xml",
+        "microsoft.aspnetcore.authentication.google.10.0.10.nupkg.sha512",
+        "microsoft.aspnetcore.authentication.google.nuspec"
       ]
     },
     "Microsoft.AspNetCore.Identity.EntityFrameworkCore/10.0.0": {
@@ -6222,6 +6254,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "Microsoft.AspNetCore.Authentication.Google >= 10.0.10",
       "Microsoft.AspNetCore.Identity.EntityFrameworkCore >= 10.0.0",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.9",
       "Microsoft.EntityFrameworkCore.SqlServer >= 10.0.9",
@@ -6237,11 +6270,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "projectUniqueName": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "projectName": "TechStoreMVC",
-      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "packagesPath": "C:\\Users\\JR\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\obj\\",
+      "outputPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -6282,6 +6315,10 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "Microsoft.AspNetCore.Authentication.Google": {
+            "target": "Package",
+            "version": "[10.0.10, )"
+          },
           "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
             "target": "Package",
             "version": "[10.0.0, )"

@@ -20,261 +20,293 @@ build_property.TargetFrameworkVersion = v10.0
 build_property.EntryPointFilePath = 
 build_property.RootNamespace = TechStoreMVC
 build_property.RootNamespace = TechStoreMVC
-build_property.ProjectDir = C:\Users\JR\Documents\Sexto Semestre\Desarrollo Web Para Integ de Tecnol\Parcial2\P2ProyectoRomeroJhonny\TechStoreMVC\
+build_property.ProjectDir = C:\Users\JR\Documents\Sexto Semestre\Desarrollo Web Para Integ de Tecnol\Parcial2\DataBaseFirst - copia\ClaseNet10SakilaProgressSql\P2ProyectoRomeroJhonny\TechStoreMVC\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.RazorLangVersion = 10.0
 build_property.SupportLocalizedComponentNames = 
 build_property.GenerateRazorMetadataSourceChecksumAttributes = 
-build_property.MSBuildProjectDirectory = C:\Users\JR\Documents\Sexto Semestre\Desarrollo Web Para Integ de Tecnol\Parcial2\P2ProyectoRomeroJhonny\TechStoreMVC
+build_property.MSBuildProjectDirectory = C:\Users\JR\Documents\Sexto Semestre\Desarrollo Web Para Integ de Tecnol\Parcial2\DataBaseFirst - copia\ClaseNet10SakilaProgressSql\P2ProyectoRomeroJhonny\TechStoreMVC
 build_property._RazorSourceGeneratorDebug = 
 build_property.EffectiveAnalysisLevelStyle = 10.0
 build_property.EnableCodeStyleSeverity = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/AccesoDenegado.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/AccesoDenegado.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxBY2Nlc29EZW5lZ2Fkby5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/Login.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/ConfirmEmail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDb25maXJtRW1haWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/ForgotPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGb3Jnb3RQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/ForgotPasswordConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxGb3Jnb3RQYXNzd29yZENvbmZpcm1hdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/Login.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/Register.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/Register.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZWdpc3Rlci5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Checkout.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/ResetPassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZXNldFBhc3N3b3JkLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Account/ResetPasswordConfirmation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxSZXNldFBhc3N3b3JkQ29uZmlybWF0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Checkout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2Fycml0b1xDaGVja291dC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Confirmacion.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Confirmacion.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2Fycml0b1xDb25maXJtYWNpb24uY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Carrito/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2Fycml0b1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcmlhc1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcmlhc1xEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcmlhc1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcmlhc1xFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Categorias/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2F0ZWdvcmlhc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Clientes/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xpZW50ZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Compras/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Compras/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcHJhc1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Compras/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Compras/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tcHJhc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVZlbnRhc1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVZlbnRhc1xEZWxldGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVZlbnRhc1xEZXRhaWxzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVZlbnRhc1xFZGl0LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/DetalleVentas/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRGV0YWxsZVZlbnRhc1xJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FyYW50aWFzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FyYW50aWFzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FyYW50aWFzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FyYW50aWFzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Garantias/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcR2FyYW50aWFzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/GenerarDatosMasivos.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/GenerarDatosMasivos.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxHZW5lcmFyRGF0b3NNYXNpdm9zLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/PanelAdministracion.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/PanelAdministracion.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQYW5lbEFkbWluaXN0cmFjaW9uLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/Privacy.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/Privacy.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/PruebasPermisos.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/PruebasPermisos.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcnVlYmFzUGVybWlzb3MuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/ResultadoSeeder.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Home/ResultadoSeeder.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxSZXN1bHRhZG9TZWVkZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWV0b2Rvc1BhZ29cQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWV0b2Rvc1BhZ29cRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWV0b2Rvc1BhZ29cRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWV0b2Rvc1BhZ29cRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MetodosPago/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWV0b2Rvc1BhZ29cSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MovimientosInventario/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aW1pZW50b3NJbnZlbnRhcmlvXENyZWF0ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/MovimientosInventario/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTW92aW1pZW50b3NJbnZlbnRhcmlvXEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Pasarela/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGFzYXJlbGFcSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Productos/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvZHVjdG9zXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcQ3JlYXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcRGVsZXRlLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcRGV0YWlscy5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcRWRpdC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Proveedores/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUHJvdmVlZG9yZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Reportes/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Reportes/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0ZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/Error.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/Error.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/_ValidationScriptsPartial.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/_ValidationScriptsPartial.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Tienda/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Tienda/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGllbmRhXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Tienda/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Tienda/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGllbmRhXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Create.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudGFzXENyZWF0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Delete.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Delete.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudGFzXERlbGV0ZS5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Details.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Details.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudGFzXERldGFpbHMuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Edit.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Edit.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudGFzXEVkaXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Index.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Ventas/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVmVudGFzXEluZGV4LmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/_ViewImports.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/_ViewImports.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/_ViewStart.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/_ViewStart.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/_Layout.cshtml]
+[C:/Users/JR/Documents/Sexto Semestre/Desarrollo Web Para Integ de Tecnol/Parcial2/DataBaseFirst - copia/ClaseNet10SakilaProgressSql/P2ProyectoRomeroJhonny/TechStoreMVC/Views/Shared/_Layout.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = b-r1ygut7ifc

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "FeXzWY8FVIc=",
+  "dgSpecHash": "pdPKZDrEfgk=",
   "success": true,
-  "projectFilePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+  "projectFilePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\JR\\.nuget\\packages\\azure.core\\1.47.1\\azure.core.1.47.1.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\azure.identity\\1.14.2\\azure.identity.1.14.2.nupkg.sha512",
@@ -56,6 +56,7 @@
     "C:\\Users\\JR\\.nuget\\packages\\humanizer.core.zh-cn\\2.14.1\\humanizer.core.zh-cn.2.14.1.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\humanizer.core.zh-hans\\2.14.1\\humanizer.core.zh-hans.2.14.1.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\humanizer.core.zh-hant\\2.14.1\\humanizer.core.zh-hant.2.14.1.nupkg.sha512",
+    "C:\\Users\\JR\\.nuget\\packages\\microsoft.aspnetcore.authentication.google\\10.0.10\\microsoft.aspnetcore.authentication.google.10.0.10.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\microsoft.aspnetcore.identity.entityframeworkcore\\10.0.0\\microsoft.aspnetcore.identity.entityframeworkcore.10.0.0.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\microsoft.aspnetcore.razor.language\\6.0.24\\microsoft.aspnetcore.razor.language.6.0.24.nupkg.sha512",
     "C:\\Users\\JR\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\8.0.0\\microsoft.bcl.asyncinterfaces.8.0.0.nupkg.sha512",
@@ -137,9 +138,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "El paquete \"NuGet.Packaging\" 6.12.1 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "filePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "libraryId": "NuGet.Packaging",
       "targetGraphs": [
         "net10.0"
@@ -149,9 +150,9 @@
       "code": "NU1901",
       "level": "Warning",
       "message": "El paquete \"NuGet.Protocol\" 6.12.1 tiene una vulnerabilidad de gravedad baja conocida, https://github.com/advisories/GHSA-g4vj-cjjj-v7hg",
-      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+      "filePath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
       "libraryId": "NuGet.Protocol",
       "targetGraphs": [
         "net10.0"

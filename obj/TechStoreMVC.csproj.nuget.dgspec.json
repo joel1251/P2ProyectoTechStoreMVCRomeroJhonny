@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj": {}
+    "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj": {}
   },
   "projects": {
-    "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj": {
+    "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+        "projectUniqueName": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
         "projectName": "TechStoreMVC",
-        "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
+        "projectPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\TechStoreMVC.csproj",
         "packagesPath": "C:\\Users\\JR\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\P2ProyectoRomeroJhonny\\TechStoreMVC\\obj\\",
+        "outputPath": "C:\\Users\\JR\\Documents\\Sexto Semestre\\Desarrollo Web Para Integ de Tecnol\\Parcial2\\DataBaseFirst - copia\\ClaseNet10SakilaProgressSql\\P2ProyectoRomeroJhonny\\TechStoreMVC\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -52,6 +52,10 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Authentication.Google": {
+              "target": "Package",
+              "version": "[10.0.10, )"
+            },
             "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.0.0, )"

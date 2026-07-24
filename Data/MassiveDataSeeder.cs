@@ -11,12 +11,12 @@ namespace TechStoreMVC.Data
     /// </summary>
     public static class MassiveDataSeeder
     {
-        // ── Configuración ──────────────────────────────────────────────────
-        private const int TotalCategorias   =       20;
-        private const int TotalProveedores  =       20;
-        private const int TotalProductos    =      500;
-        private const int TotalClientes     =    5_000;
-        private const int TotalVentas       =  500_000;
+        // ── Configuración (Límites Máximos) ────────────────────────────────
+        private static int TotalCategorias   =       20;
+        private static int TotalProveedores  =       20;
+        private static int TotalProductos    =      500;
+        private static int TotalClientes     =    5_000;
+        private static int TotalVentas       =  500_000;
         private const int BatchSize         =    5_000;   // SaveChanges cada N registros
         private const int MinDetalles       =        1;
         private const int MaxDetalles       =        5;
@@ -75,10 +75,27 @@ namespace TechStoreMVC.Data
         }
 
         // ── Punto de entrada ───────────────────────────────────────────────
-        public static async Task<ResultadoSeeder> SeedAsync(AppDbContext context)
+        public static async Task<ResultadoSeeder> SeedAsync(AppDbContext context, bool testMode = false)
         {
             var sw     = System.Diagnostics.Stopwatch.StartNew();
             var result = new ResultadoSeeder();
+
+            if (testMode)
+            {
+                TotalCategorias = 5;
+                TotalProveedores = 5;
+                TotalProductos = 20;
+                TotalClientes = 20;
+                TotalVentas = 1000; // Máximo 1,000 ventas
+            }
+            else
+            {
+                TotalCategorias = 20;
+                TotalProveedores = 20;
+                TotalProductos = 500;
+                TotalClientes = 5_000;
+                TotalVentas = 500_000;
+            }
 
             // Verificar si ya hay datos masivos (más de 100 ventas = ya se cargó)
             if (await context.Ventas.CountAsync() >= 1_000)

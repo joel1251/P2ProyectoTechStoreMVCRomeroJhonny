@@ -140,7 +140,7 @@ public class HomeController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [RequestSizeLimit(long.MaxValue)]
-    public async Task<IActionResult> GenerarDatosMasivos(string confirmarText, bool confirmarBorrado, bool confirmarRegeneracion)
+    public async Task<IActionResult> GenerarDatosMasivos(string confirmarText, bool confirmarBorrado, bool confirmarRegeneracion, bool modoPrueba = false)
     {
         var totalCategorias = await _context.Categorias.IgnoreQueryFilters().CountAsync();
         var totalProductos  = await _context.Productos.IgnoreQueryFilters().CountAsync();
@@ -173,7 +173,7 @@ public class HomeController : Controller
 
         try
         {
-            var resultado = await MassiveDataSeeder.SeedAsync(_context);
+            var resultado = await MassiveDataSeeder.SeedAsync(_context, modoPrueba);
             
             // Guardar metadatos de esta ejecución
             GuardarMetadatosSeeder(resultado.TiempoFormateado);
