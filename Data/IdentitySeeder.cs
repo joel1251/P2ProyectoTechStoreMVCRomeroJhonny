@@ -7,6 +7,8 @@ namespace TechStoreMVC.Data
 {
     public static class IdentitySeeder
     {
+        private const string CedulaClientePrueba = "0900000001";
+
         public static async Task SeedAsync(IServiceProvider serviceProvider)
         {
             var roleManager = serviceProvider.GetRequiredService<RoleManager<IdentityRole>>();
@@ -49,24 +51,22 @@ namespace TechStoreMVC.Data
                     }
                 }
 
-                if (existente != null && u.Rol == "Cliente")
+                if (existente != null)
                 {
-                    var clienteExistente = await context.Clientes
-                        .IgnoreQueryFilters()
-                        .FirstOrDefaultAsync(c => c.ApplicationUserId == existente.Id);
-                    if (clienteExistente == null)
+                    if (!await userManager.IsInRoleAsync(existente, u.Rol))
                     {
-                        var cliente = new Cliente
+                        var asignacionRol = await userManager.AddToRoleAsync(existente, u.Rol);
+                        if (!asignacionRol.Succeeded)
                         {
-                            Nombre = existente.NombreCompleto ?? "Usuario Comprador",
-                            Cedula = "0999999999",
-                            Telefono = "+593-99-999-9999",
-                            Activo = true,
-                            FechaCreacion = DateTime.UtcNow,
-                            ApplicationUserId = existente.Id
-                        };
-                        context.Clientes.Add(cliente);
-                        await context.SaveChangesAsync();
+                            var errores = string.Join(", ", asignacionRol.Errors.Select(e => e.Description));
+                            throw new InvalidOperationException(
+                                $"No se pudo asignar el rol {u.Rol} a {u.Email}: {errores}");
+                        }
+                    }
+
+                    if (u.Rol == "Cliente")
+                    {
+                        await VincularClientePruebaAsync(context, existente);
                     }
                 }
             }
@@ -123,6 +123,65 @@ namespace TechStoreMVC.Data
                 }
                 await context.SaveChangesAsync();
             }
+        }
+
+        private static async Task VincularClientePruebaAsync(
+            AppDbContext context,
+            ApplicationUser usuarioCliente)
+        {
+            var perfilesExistentes = await context.Clientes
+                .IgnoreQueryFilters()
+                .Where(c => c.ApplicationUserId == usuarioCliente.Id)
+                .Take(2)
+                .ToListAsync();
+
+            if (perfilesExistentes.Count > 1)
+            {
+                throw new InvalidOperationException(
+                    $"El usuario {usuarioCliente.Email} tiene mas de un perfil Cliente.");
+            }
+
+            if (perfilesExistentes.Count == 1)
+            {
+                if (!perfilesExistentes[0].Activo)
+                {
+                    throw new InvalidOperationException(
+                        $"El perfil Cliente de {usuarioCliente.Email} esta inactivo.");
+                }
+
+                return;
+            }
+
+            var clientesReservados = await context.Clientes
+                .IgnoreQueryFilters()
+                .Where(c => c.Cedula == CedulaClientePrueba)
+                .Take(2)
+                .ToListAsync();
+
+            if (clientesReservados.Count != 1)
+            {
+                throw new InvalidOperationException(
+                    $"Se esperaba un unico Cliente con cedula {CedulaClientePrueba}, " +
+                    $"pero se encontraron {clientesReservados.Count}.");
+            }
+
+            var clienteReservado = clientesReservados[0];
+            if (!clienteReservado.Activo)
+            {
+                throw new InvalidOperationException(
+                    $"El Cliente reservado con cedula {CedulaClientePrueba} esta inactivo.");
+            }
+
+            if (!string.IsNullOrEmpty(clienteReservado.ApplicationUserId) &&
+                clienteReservado.ApplicationUserId != usuarioCliente.Id)
+            {
+                throw new InvalidOperationException(
+                    $"El Cliente reservado con cedula {CedulaClientePrueba} ya esta vinculado " +
+                    "a otro usuario Identity.");
+            }
+
+            clienteReservado.ApplicationUserId = usuarioCliente.Id;
+            await context.SaveChangesAsync();
         }
     }
 }

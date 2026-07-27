@@ -8,7 +8,7 @@
     // Definir accesos según rol
     bool esAdmin    = User.IsInRole("Administrador");
     bool esVendedor = User.IsInRole("Vendedor");
-    bool esUsuario  = User.IsInRole("Usuario");
+    bool esCliente  = User.IsInRole("Cliente");
 
     bool puedeCrear   = esAdmin || esVendedor;
     bool puedeEditar  = esAdmin || esVendedor;

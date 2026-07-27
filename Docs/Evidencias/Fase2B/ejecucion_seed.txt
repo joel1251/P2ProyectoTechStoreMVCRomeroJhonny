@@ -1,0 +1,41 @@
+FASE 2B - EJECUCION DEL GENERADOR OFICIAL
+Fecha: 2026-07-26
+Comando: python Tools/Seed/seed_db.py --dbname techstoredb_test --seed 42
+Base destino confirmada: techstoredb_test
+Semilla: 42
+Codigo de salida: 0
+Resultado: transaccion confirmada
+
+Tablas truncadas y regeneradas:
+Garantias
+MetodosPago
+Categorias
+Proveedores
+Productos
+Clientes
+Ventas
+DetalleVentas
+MovimientosInventario
+
+Filas insertadas:
+Garantias: 4
+MetodosPago: 4
+Categorias: 20
+Proveedores: 20
+Productos: 500
+Clientes: 5000
+Ventas: 300000
+DetalleVentas: 346976
+MovimientosInventario: 347476
+Total de negocio: 1000000
+
+Distribucion de detalles:
+Ventas con un detalle: 253024
+Ventas con dos detalles: 46976
+Ventas sin detalles: 0
+
+Movimientos:
+Entradas: 500 registros, 2624750 unidades
+Salidas: 346976 registros, 694425 unidades
+
+Las tablas Identity y __EFMigrationsHistory no fueron truncadas ni pobladas por seed_db.py.

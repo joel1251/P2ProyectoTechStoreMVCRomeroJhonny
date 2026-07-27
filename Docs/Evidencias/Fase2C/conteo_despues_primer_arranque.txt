@@ -1,0 +1,17 @@
+FASE 2C - CONTEO DESPUES DEL PRIMER ARRANQUE
+Fecha: 2026-07-26
+Base: techstoredb_test
+
+Clientes: 5000
+TotalNegocio: 1000000
+
+cliente@techstore.com:
+Rol: Cliente
+Perfiles comerciales asociados: 1
+Cliente Id: 1
+Cedula: 0900000001
+Fecha de vinculacion: 2026-07-26T19:25:17.352969-05:00
+
+Usuarios con multiples perfiles: 0
+Diferencia de Clientes respecto al conteo inicial: 0
+Diferencia de TotalNegocio respecto al conteo inicial: 0

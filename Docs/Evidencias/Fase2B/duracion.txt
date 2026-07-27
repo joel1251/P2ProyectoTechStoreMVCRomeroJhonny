@@ -1,0 +1,22 @@
+FASE 2B - TIEMPOS
+Zona horaria: America/Guayaquil (UTC-05:00)
+
+Respaldo:
+Inicio: 2026-07-26T18:59:39.0267955-05:00
+Fin: 2026-07-26T19:00:08.3901508-05:00
+Duracion: 29.363 segundos
+
+Regeneracion:
+Inicio: 2026-07-26T19:01:40.7132231-05:00
+Fin: 2026-07-26T19:02:40.6726478-05:00
+Duracion total observada: 59.959 segundos
+Duracion reportada internamente por seed_db.py: 59.23 segundos
+
+Build:
+Duracion: 19.075 segundos
+
+Pruebas HTTP:
+Login: 0.694254 segundos
+Listado paginado: 1.013497 segundos
+Consulta de producto: 0.136870 segundos
+Carrito: 0.064888 segundos

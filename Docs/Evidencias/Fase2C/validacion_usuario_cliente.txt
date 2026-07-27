@@ -1,0 +1,31 @@
+FASE 2C - VALIDACION DEL USUARIO CLIENTE
+Fecha: 2026-07-26
+Base: techstoredb_test
+
+Usuario: cliente@techstore.com
+Existe en AspNetUsers: si
+Rol Cliente: si
+Perfiles comerciales asociados: 1
+Cliente vinculado: Id 1
+Cedula estable: 0900000001
+Perfil activo: si
+
+Login:
+Resultado: HTTP 200
+Cookie de autenticacion emitida: si
+
+Autorizacion:
+Tienda /Tienda?pagina=1: HTTP 200
+Carrito /Carrito: HTTP 200
+Panel /Home/PanelAdministracion: redireccion a /Account/AccesoDenegado
+
+Otros usuarios:
+admin@techstore.com: Administrador
+vendedor@techstore.com: Vendedor
+Cantidad total de usuarios Identity: 3
+Cantidad total de roles Identity: 5
+Cantidad total de asignaciones: 3
+
+Duplicados:
+Mas de un perfil para el usuario Cliente: no
+Usuarios con multiples perfiles: 0

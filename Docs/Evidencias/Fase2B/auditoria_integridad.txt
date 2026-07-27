@@ -1,0 +1,48 @@
+FASE 2B - AUDITORIA DE INTEGRIDAD
+Fecha: 2026-07-26
+Base: techstoredb_test
+
+Distribucion:
+Ventas sin detalle: 0
+Ventas con un detalle: 253024
+Ventas con dos detalles: 46976
+Ventas con mas de dos detalles: 0
+
+Resultados que deben ser cero:
+Ventas sin detalles: 0
+Ventas cuyo total no coincide con sus subtotales: 0
+Productos con stock negativo: 0
+Movimientos con producto inexistente: 0
+Detalles con venta inexistente: 0
+Detalles con producto inexistente: 0
+Productos cuyo stock no coincide con entradas menos salidas: 0
+Nulos en columnas obligatorias: 0
+Duplicados en Garantias.Nombre: 0
+Duplicados en MetodosPago.Nombre: 0
+Duplicados en Categorias.Nombre: 0
+Duplicados en Proveedores.Nombre: 0
+Duplicados en Proveedores.Email: 0
+Duplicados en Productos.Nombre: 0
+Duplicados en Clientes.Cedula: 0
+Duplicados en Clientes.Telefono: 0
+
+Build:
+Resultado: correcto
+Errores: 0
+Advertencias: 4 NU1901
+Paquetes advertidos: NuGet.Packaging 6.12.1 y NuGet.Protocol 6.12.1
+
+Prueba funcional de solo lectura:
+Inicio de sesion con usuario Cliente: HTTP 200
+Listado /Tienda?pagina=2: HTTP 200, 12 productos y paginacion visible
+Consulta /Tienda?buscar=TS-0001: HTTP 200, producto encontrado
+Carrito /Carrito: HTTP 200, vista renderizada
+Compras y pagos ejecutados: 0
+
+Observacion:
+IdentitySeeder intenta crear un Cliente vinculado a cliente@techstore.com al iniciar la
+aplicacion, porque los 5000 clientes generados no tienen ApplicationUserId. Un arranque
+normal agregaria un registro y elevaria el total a 1000001. Para esta prueba se uso la
+conexion con default_transaction_read_only=on; la escritura fue rechazada, el error fue
+capturado por Program.cs y la aplicacion continuo disponible para los GET autorizados.
+No se corrigio este comportamiento durante la Fase 2B.

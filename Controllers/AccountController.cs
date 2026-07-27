@@ -51,7 +51,7 @@ namespace TechStoreMVC.Controllers
             if (result.Succeeded)
             {
                 // Asignar rol por defecto
-                await _userManager.AddToRoleAsync(user, "Usuario");
+                await _userManager.AddToRoleAsync(user, "Cliente");
 
                 // Crear perfil de Cliente vinculado
                 var cliente = new Cliente

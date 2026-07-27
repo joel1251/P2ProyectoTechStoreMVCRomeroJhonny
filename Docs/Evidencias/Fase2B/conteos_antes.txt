@@ -1,0 +1,26 @@
+FASE 2B - ESTADO ANTES DE LA REGENERACION
+Fecha: 2026-07-26
+Base: techstoredb_test
+Usuario PostgreSQL: postgres
+Servidor PostgreSQL: 18.4
+psql / pg_dump / pg_restore: 18.4
+Tamano: 429 MB (449697471 bytes)
+Espacio libre en C: 83.61 GiB
+Sesiones activas detectadas: 1 (la sesion de diagnostico)
+Bloqueos detectados: 0
+
+Garantias: 4
+MetodosPago: 4
+Categorias: 20
+Proveedores: 20
+Productos: 500
+Clientes: 5001
+Ventas: 500000
+DetalleVentas: 1500786
+MovimientosInventario: 1501286
+Total de negocio: 3507621
+
+AspNetUsers: 3
+AspNetRoles: 5
+
+El total de negocio excluye Identity, __EFMigrationsHistory y tablas tecnicas.

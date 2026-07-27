@@ -29,15 +29,15 @@ El proyecto ha sido diseñado para cumplir estrictamente con los lineamientos t�
 | :--- | :--- | :--- |
 | **1. Arquitectura MVC** | Implementación nativa separando Vistas (Razor), Controladores HTTP y Modelos EF. | Carpetas `/Controllers`, `/Models`, `/Views` |
 | **2. Base de Datos Relacional** | Integración con PostgreSQL mediante Npgsql. | `appsettings.json`, `Program.cs` |
-| **3. Entidades y Diagrama ER** | Diseño de 8 tablas normalizadas (Categorías, Productos, Ventas, etc.). | Carpeta `/Models` |
+| **3. Entidades y Diagrama ER** | Diseño de 9 tablas de negocio normalizadas (Categorías, Productos, Ventas, Inventario, etc.). | Carpeta `/Models` |
 | **4. Autenticación de Usuarios** | Sistema de registro y login con `SignInManager` y hash seguro de contraseñas. | `AccountController.cs` |
-| **5. Roles y Permisos (RBAC)** | Tres perfiles: Administrador, Vendedor, Usuario. Controlado por atributos. | `[Authorize(Roles="...")]` en Controllers |
+| **5. Roles y Permisos (RBAC)** | Perfiles principales: Administrador, Supervisor, Vendedor, Cliente y Consulta. Controlado por atributos. | `[Authorize(Roles="...")]` en Controllers |
 | **6. Módulos CRUD** | 7 módulos funcionales completos que integran llaves foráneas. | Carpeta `/Controllers` |
 | **7. Eliminación Lógica (Soft Delete)** | Implementación de propiedad `Activo` en interfaces base, interceptada globalmente. | `AppDbContext.cs`, `ISoftDeletable.cs` |
 | **8. Auditoría de Tiempos** | Inyección automática de `FechaCreacion` y `FechaActualizacion`. | `AppDbContext.ApplyAuditingAndSoftDelete` |
 | **9. Paginación y Filtrado** | Operadores LINQ `Skip()` y `Take()` con delegación a PostgreSQL. | `VentasController.cs` |
 | **10. Consultas LINQ Avanzadas** | Agrupaciones (GroupBy) y promedios asíncronos para métricas. | `ReporteService.cs` |
-| **11. Volumen de Datos (>500k)** | Carga relacional exitosa de 500,000 ventas y 1.5M de detalles. | `seed_db.py`, PostgreSQL PgAdmin |
+| **11. Volumen de Datos (1M)** | Carga oficial reproducible de 1,000,000 registros de negocio. | `Tools/Seed/seed_db.py`, PostgreSQL |
 | **12. Dockerización** | Sistema contenedorizado garantizando portabilidad multiplataforma. | `Dockerfile`, `docker-compose.yml` |
 
 ---
@@ -50,10 +50,11 @@ La organización de las carpetas respeta los estándares de escalabilidad de ASP
 ```text
 TechStoreMVC/
 ├── Controllers/         # Lógica de enrutamiento (VentasController, AccountController, etc.)
-├── Data/                # Persistencia (AppDbContext, IdentitySeeder, MassiveDataSeeder)
+├── Data/                # Persistencia (AppDbContext, IdentitySeeder)
 ├── Migrations/          # Código autogenerado para versionamiento de esquema en PostgreSQL
 ├── Models/              # Entidades POCO (Producto, Cliente, ApplicationUser)
 ├── Services/            # Lógica computacional desacoplada (ReporteService)
+├── Tools/Seed/          # Seeder masivo oficial para PostgreSQL
 ├── ViewModels/          # Objetos de transferencia de datos (LoginViewModel, RegisterViewModel)
 ├── Views/               # Capa de presentación (Archivos .cshtml agrupados por controlador)
 ├── appsettings.json     # Archivo central de configuración y cadenas de conexión
@@ -210,7 +211,7 @@ Cierra la sesión destruyendo las credenciales del navegador usando `await _sign
 ### Roles
 * **Administrador:** Totalidad de accesos (Reportes y Eliminaciones Lógicas).
 * **Vendedor:** Perfil cajero. Procesa compras y visualiza facturas de su turno. 
-* **Usuario:** Perfil público autogenerado que solo permite navegar por los productos visibles del catálogo.
+* **Cliente:** Perfil comprador autogenerado que permite navegar por la tienda, administrar su carrito y consultar sus compras.
 
 ### Autorización
 Se aplica el etiquetado robusto de ASP.NET en controladores o acciones HTTP. Por ejemplo, `[Authorize(Roles = "Administrador")]` bloquea la recarga de páginas exclusivas de gerencia.
@@ -226,7 +227,7 @@ Definido explícitamente en la configuración de la cookie. Intercepta los inten
 2. **Productos:** Panel maestro. Inyecta SelectLists poblados dinámicamente (`ViewBag.CategoriaId`) para atar relaciones M:1.
 3. **Proveedores:** Directorio comercial validando Regex de correos.
 4. **Clientes:** Portal interactivo demostrando renderizado veloz de 5,000 registros mediante paginación.
-5. **Ventas:** Módulo de rendimiento masivo donde conviven asíncronamente las más de 500,000 transacciones de caja generadas sin degradación de la memoria.
+5. **Ventas:** Módulo de rendimiento masivo donde conviven asíncronamente 300,000 transacciones de caja oficiales dentro del millón de registros de negocio.
 6. **Garantias:** Catálogo restringido de tiempos de cobertura.
 7. **MetodosPago:** Administrador de activos financieros de la caja registradora.
 
@@ -338,38 +339,74 @@ La plataforma posee una vista gerencial unificada:
 
 ---
 
-## Generación masiva de datos
+## Generacion masiva de datos
 
-Para certificar la eficiencia transaccional de PostgreSQL, se abasteció al sistema con datos de prueba realistas a escala industrial.
+El unico generador oficial para la carga masiva es `Tools/Seed/seed_db.py`. El script usa PostgreSQL `COPY FROM STDIN` mediante `psycopg2`, exige `--dbname`, soporta `--test`, `--seed`, `--counts` y `--no-truncate`, y bloquea por defecto la base `techstoredb` salvo autorizacion explicita con `--allow-production`.
 
-* **Seeder:** Mecanismo dual. `seed_db.py` (Script PostgreSQL nativo) y `MassiveDataSeeder.cs` (Entity Framework).
-* **Algoritmo utilizado:** El algoritmo en Python utiliza la instrucción `COPY FROM STDIN` del paquete psycopg2, enviando registros en formato TSV in-memory. Esto elude el procesador tradicional SQL y permite escribir a velocidades crudas. C# utiliza `NoTracking` y purgas constantes de `ChangeTracker` (Lotes de 5,000) para no acaparar recursos de CPU.
-* **Cantidad de registros generados (Cifras Reales en la BD):**
-  - **Categorías:** 20
-  - **Productos:** 500
-  - **Proveedores:** 20
-  - **Clientes:** 5,000
-  - **Ventas:** 500,000
-  - **DetalleVentas:** 1,500,595
-  - **Total general:** **Más de 2,006,143 registros relacionales** interconectados.
+La carga oficial no incluye tablas de ASP.NET Core Identity, migraciones ni registros tecnicos. La distribucion esperada es exactamente:
 
-### Consulta SQL de Validación (Evidencia de >500k)
-Para confirmar objetivamente este hito, se puede ejecutar la siguiente instrucción directamente en la terminal de PostgreSQL / pgAdmin:
+| Tabla | Cantidad |
+|---|---:|
+| Garantias | 4 |
+| MetodosPago | 4 |
+| Categorias | 20 |
+| Proveedores | 20 |
+| Productos | 500 |
+| Clientes | 5,000 |
+| Ventas | 300,000 |
+| DetalleVentas | 346,976 |
+| MovimientosInventario | 347,476 |
+| **Total negocio** | **1,000,000** |
+
+La distribucion de detalles es deterministica: 253,024 ventas con un detalle y 46,976 ventas con dos detalles. Los movimientos de inventario se componen de 500 entradas iniciales y 346,976 salidas, una por cada detalle de venta.
+
+### Instalacion de dependencias
+
+```powershell
+python -m pip install -r Tools/Seed/requirements-seed.txt
+```
+
+### Comandos principales
+
+```powershell
+python Tools/Seed/seed_db.py --help
+python Tools/Seed/seed_db.py --dbname techstoredb_test --counts official
+python Tools/Seed/seed_db.py --dbname techstoredb_test --test
+python Tools/Seed/seed_db.py --dbname techstoredb_test --seed 42
+python Tools/Seed/seed_db.py --dbname techstoredb_test --counts all
+```
+
+Antes de regenerar una base con datos se debe crear un respaldo. Ejemplo por copia local de PostgreSQL:
+
+```powershell
+createdb --host localhost --port 5432 --username postgres --template techstoredb_test techstoredb_test_backup_YYYYMMDD_HHMMSS
+```
+
+### Consulta SQL de comprobacion
+
 ```sql
 SELECT
+    (SELECT COUNT(*) FROM "Garantias") AS "Garantias",
+    (SELECT COUNT(*) FROM "MetodosPago") AS "MetodosPago",
     (SELECT COUNT(*) FROM "Categorias") AS "Categorias",
     (SELECT COUNT(*) FROM "Proveedores") AS "Proveedores",
     (SELECT COUNT(*) FROM "Productos") AS "Productos",
     (SELECT COUNT(*) FROM "Clientes") AS "Clientes",
-    (SELECT COUNT(*) FROM "Ventas") AS "Ventas_Aprobadas",
-    (SELECT COUNT(*) FROM "DetalleVentas") AS "Detalle_Desglosado",
+    (SELECT COUNT(*) FROM "Ventas") AS "Ventas",
+    (SELECT COUNT(*) FROM "DetalleVentas") AS "DetalleVentas",
+    (SELECT COUNT(*) FROM "MovimientosInventario") AS "MovimientosInventario",
     (
+        (SELECT COUNT(*) FROM "Garantias") +
+        (SELECT COUNT(*) FROM "MetodosPago") +
+        (SELECT COUNT(*) FROM "Categorias") +
+        (SELECT COUNT(*) FROM "Proveedores") +
+        (SELECT COUNT(*) FROM "Productos") +
         (SELECT COUNT(*) FROM "Clientes") + 
         (SELECT COUNT(*) FROM "Ventas") + 
-        (SELECT COUNT(*) FROM "DetalleVentas")
-    ) AS "TOTAL_VOLUMEN_TRANSACCIONAL";
+        (SELECT COUNT(*) FROM "DetalleVentas") +
+        (SELECT COUNT(*) FROM "MovimientosInventario")
+    ) AS "TotalNegocio";
 ```
-*Resultado: Ventas_Aprobadas arrojará un valor exacto de `500,000` registros.*
 
 ---
 
@@ -443,7 +480,7 @@ dotnet run
 Para complementar el informe y evidenciar el alcance técnico logrado, el README recomienda documentar las siguientes capturas numeradas:
 
 1. **Evidencia de Arquitectura de Proyecto:** Captura del árbol de carpetas de la solución en Visual Studio mostrando Controllers, Data, Models, Services, Views.
-2. **Evidencia del Modelo Relacional (Diagrama ER):** Pantallazo generado de las 8 tablas de base de datos interconectadas desde PostgreSQL o DataGrip.
+2. **Evidencia del Modelo Relacional (Diagrama ER):** Pantallazo generado de las 9 tablas de negocio interconectadas desde PostgreSQL o DataGrip.
 3. **Evidencia de Paginación Fluida de Servidor:** Código implementado en `VentasController` empleando Skip/Take para demostrar optimización de código.
 4. **Evidencia de Interceptores de Auditoría:** Método `ApplyAuditingAndSoftDelete()` inyectando fechas universalmente en EF Core.
 5. **Formulario de Autoregistro Público (Identity):** Pantalla `/Account/Register` validando reglas estrictas de contraseñas de Identity.
@@ -453,10 +490,10 @@ Para complementar el informe y evidenciar el alcance técnico logrado, el README
 9. **Inventario Físico de Productos (CRUD):** Visualización de llaves foráneas transformadas utilizando `.Include()`.
 10. **Directorio de Clientes:** Tabla transaccional manejando los 5,000 registros estáticos cargados eficientemente en pantalla.
 11. **Catálogo de Proveedores (CRUD):** Evidencia de la validación web DataAnnotations sobre parámetros de emails y teléfonos.
-12. **Módulo Central de Ventas (Paginación sobre 500,000 transacciones):** Demostración real de cómo el servidor asimila cientos de miles de registros de caja con velocidad asombrosa.
+12. **Módulo Central de Ventas (Paginación sobre 300,000 transacciones):** Demostración real de cómo el servidor asimila cientos de miles de registros de caja dentro del millón oficial.
 13. **Dashboard Panel Gerencial (LINQ Aggregations):** Ventana de Reportes con métricas gráficas calculadas (Top Clientes, Ticket Promedio).
-14. **Ejecución del Seeder Masivo:** Terminal mostrando script `seed_db.py` insertando millones de registros relacionales empleando librerías especializadas (o `MassiveDataSeeder.cs`).
-15. **Confirmación SQL del Volumen de Datos:** Sentencia ejecutada sobre la terminal de pgAdmin o psql demostrando que la consulta `SELECT COUNT(*) FROM Ventas;` retorna 500,000 registros, superando ampliamente lo solicitado por rúbrica.
+14. **Ejecución del Seeder Masivo:** Terminal mostrando `Tools/Seed/seed_db.py` insertando 1,000,000 de registros de negocio mediante `COPY FROM STDIN`.
+15. **Confirmación SQL del Volumen de Datos:** Sentencia ejecutada sobre pgAdmin o psql demostrando que el total de tablas de negocio incluidas retorna exactamente 1,000,000.
 16. **Mapeo de Base de Datos en pgAdmin:** Explorador visual de las tablas de PostgreSQL (tablas de negocio y tablas Identity auto-generadas).
 17. **Evidencia de Borrado Lógico (Soft Delete):** Captura demostrando en base de datos PostgreSQL que el registro eliminado sigue allí, pero su columna `Activo` cambió a `False`.
 18. **Ejecución Correcta de Contenedores Docker:** Terminal o Docker Desktop informando que ambos contenedores (`web` y `db`) están iniciados y compartiendo datos por volumen.

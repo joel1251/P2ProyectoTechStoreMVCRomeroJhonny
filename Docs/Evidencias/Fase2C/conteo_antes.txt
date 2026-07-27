@@ -1,0 +1,28 @@
+FASE 2C - CONTEO ANTES DEL PRIMER ARRANQUE
+Fecha: 2026-07-26
+Base: techstoredb_test
+
+Garantias: 4
+MetodosPago: 4
+Categorias: 20
+Proveedores: 20
+Productos: 500
+Clientes: 5000
+Ventas: 300000
+DetalleVentas: 346976
+MovimientosInventario: 347476
+TotalNegocio: 1000000
+
+AspNetUsers: 3
+AspNetRoles: 5
+AspNetUserRoles: 3
+
+cliente@techstore.com:
+Existe en Identity: si
+Rol: Cliente
+Perfiles comerciales asociados: 0
+
+Cliente reservado:
+Id: 1
+Cedula: 0900000001
+ApplicationUserId: NULL

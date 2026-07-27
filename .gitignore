@@ -1,0 +1,63 @@
+## ── .NET / build artifacts ────────────────────────────────────────────────
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+publish/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.dll
+*.exe
+*.pdb
+*.cache
+
+## ── IDE ───────────────────────────────────────────────────────────────────
+.vs/
+.vscode/
+.idea/
+*.swp
+
+## ── Secretos y credenciales (NUNCA versionar) ─────────────────────────────
+appsettings.Production.json
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+secrets/*
+!secrets/.gitkeep
+!secrets/*.example
+
+## ── Bases de datos / respaldos / temporales ───────────────────────────────
+*.dump
+*.sql.gz
+*.bak
+*.backup
+*.tar
+*.tmp
+*.log
+seeder_metadata.json
+
+## ── Python (herramientas de seed) ─────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+## ── Node ──────────────────────────────────────────────────────────────────
+node_modules/
+
+## ── Data Protection keys ──────────────────────────────────────────────────
+data-protection-keys/

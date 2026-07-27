@@ -98,7 +98,7 @@ else
                     <span style="font-size: 1.4rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em;">$@Model.TotalGeneral.ToString("N2")</span>
                 </div>
 
-                @if (User.IsInRole("Usuario"))
+                @if (User.IsInRole("Cliente"))
                 {
                     <a asp-action="Checkout" class="btn-main" style="width: 100%; padding: 12px; justify-content: center; font-size: .95rem;">
                         <i class="bi bi-credit-card-2-front-fill"></i> Proceder al Pago
@@ -108,7 +108,7 @@ else
                 {
                     <div style="background: var(--amber-lt); border: 1px solid rgba(217,119,6,.15); border-radius: 8px; padding: 12px; font-size: .78rem; color: var(--amber); display: flex; gap: 8px; align-items: flex-start; line-height: 1.5;">
                         <i class="bi bi-exclamation-triangle-fill" style="margin-top: 2px;"></i>
-                        <span>Para completar una compra debes estar autenticado como cliente (Rol <strong>Usuario</strong>).</span>
+                        <span>Para completar una compra debes estar autenticado como cliente (Rol <strong>Cliente</strong>).</span>
                     </div>
                 }
             </div>

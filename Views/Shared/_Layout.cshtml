@@ -592,7 +592,7 @@
                     <span style="font-size: .7rem; font-weight: 700; background: var(--accent); color: #fff; padding: 2px 7.5px; border-radius: 20px; line-height: 1;">@cartCount</span>
                 }
             </a>
-            @if (User.IsInRole("Usuario") || User.IsInRole("Administrador"))
+            @if (User.IsInRole("Cliente") || User.IsInRole("Administrador"))
             {
                 <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Compras" ? "here" : "")"
                    asp-controller="Compras" asp-action="Index">
@@ -659,11 +659,6 @@
                 <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "PanelAdministracion" ? "here" : "")"
                    asp-controller="Home" asp-action="PanelAdministracion">
                     <i class="bi bi-gear-fill"></i> Panel Admin
-                </a>
-                <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "GenerarDatosMasivos" ? "here" : "")"
-                   asp-controller="Home" asp-action="GenerarDatosMasivos"
-                   title="Generar 500K ventas de prueba">
-                    <i class="bi bi-database-fill-add"></i> Datos Masivos
                 </a>
             }
         </div>

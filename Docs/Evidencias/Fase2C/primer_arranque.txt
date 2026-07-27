@@ -1,0 +1,18 @@
+FASE 2C - PRIMER ARRANQUE NORMAL
+Base: techstoredb_test
+Permisos de escritura: habilitados
+Inicio: 2026-07-26T19:25:10.7273013-05:00
+Fin: 2026-07-26T19:25:18.5486636-05:00
+Duracion: 7.821 segundos
+
+Aplicacion disponible: si
+HTTP: 200
+IdentitySeeder finalizo: si
+Errores de IdentitySeeder: 0
+Entradas fail en el log: 0
+Salida stderr: vacia
+
+Operacion realizada por IdentitySeeder:
+Vinculo cliente@techstore.com con el Cliente Id 1, cedula 0900000001.
+Clientes insertados: 0
+Clientes eliminados: 0

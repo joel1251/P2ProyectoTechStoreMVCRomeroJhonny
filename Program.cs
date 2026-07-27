@@ -7,7 +7,7 @@ using TechStoreMVC.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// ── Kestrel: timeout extendido para operaciones masivas (ej. seeder 500k) ─
+// ── Kestrel: timeout HTTP extendido ───────────────────────────────────────
 builder.WebHost.ConfigureKestrel(options =>
 {
     options.Limits.KeepAliveTimeout    = TimeSpan.FromHours(2);
@@ -117,37 +117,6 @@ using (var scope = app.Services.CreateScope())
         var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
         logger.LogError(ex, "Error al ejecutar IdentitySeeder");
     }
-}
-
-// ── Soporte para ejecución de Seeder Masivo desde CLI ──────────────────────
-if (args.Contains("--seed-massive"))
-{
-    Console.WriteLine("=== INICIANDO SEEDER MASIVO (500,000 VENTAS) ===");
-    using (var scope = app.Services.CreateScope())
-    {
-        var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-        try
-        {
-            // Forzar a limpiar ventas existentes si hay menos de 1000, o podemos resetear
-            // Para asegurar que se ejecute sin trabas
-            var resultado = await MassiveDataSeeder.SeedAsync(context);
-            Console.WriteLine("=== SEEDER MASIVO FINALIZADO ===");
-            Console.WriteLine($"Ya existían datos: {resultado.YaExistianDatos}");
-            Console.WriteLine($"Categorías creadas: {resultado.CategoriasCreadas}");
-            Console.WriteLine($"Proveedores creados: {resultado.ProveedoresCreados}");
-            Console.WriteLine($"Productos creados: {resultado.ProductosCreados}");
-            Console.WriteLine($"Clientes creados: {resultado.ClientesCreados}");
-            Console.WriteLine($"Ventas creadas: {resultado.VentasCreadas}");
-            Console.WriteLine($"Detalles creados: {resultado.DetallesCreados}");
-            Console.WriteLine($"Tiempo total: {resultado.TiempoFormateado}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"[ERROR] Falló el seeder: {ex.Message}");
-            Console.WriteLine(ex.StackTrace);
-        }
-    }
-    return;
 }
 
 app.Run();

@@ -1,0 +1,23 @@
+FASE 2C - SEGUNDO ARRANQUE NORMAL
+Base: techstoredb_test
+Permisos de escritura: habilitados
+Inicio: 2026-07-26T19:26:40.0030927-05:00
+Fin: 2026-07-26T19:26:48.2628042-05:00
+Duracion: 8.260 segundos
+
+Aplicacion disponible: si
+IdentitySeeder finalizo: si
+Errores de IdentitySeeder: 0
+Entradas fail en el log: 0
+Salida stderr: vacia
+
+Fecha de vinculacion antes: 2026-07-26T19:25:17.352969-05:00
+Fecha de vinculacion despues: 2026-07-26T19:25:17.352969-05:00
+La segunda ejecucion modifico el perfil: no
+Clientes insertados: 0
+
+Pruebas HTTP:
+Login Cliente: HTTP 200
+Tienda: HTTP 200, 12 productos renderizados
+Carrito: HTTP 200
+Panel administrativo: acceso denegado
