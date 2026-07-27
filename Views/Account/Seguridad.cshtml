@@ -1,0 +1,109 @@
+@model TechStoreMVC.ViewModels.EstadoSeguridadViewModel
+@{
+    ViewData["Title"] = "Seguridad de la cuenta";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title"><i class="bi bi-shield-lock-fill" style="color:var(--accent);margin-right:8px"></i>Seguridad de la cuenta</div>
+        <div class="phead-sub">Confirmación de correo y verificación en dos pasos</div>
+    </div>
+</div>
+
+@if (Model.CodigosRecuperacionNuevos != null && Model.CodigosRecuperacionNuevos.Count > 0)
+{
+    <div class="panel" style="padding:24px;margin-bottom:20px;border-left:4px solid #16a34a;background:rgba(22,163,74,.04)">
+        <strong style="color:#15803d"><i class="bi bi-key-fill"></i> Guarda ahora tus códigos de recuperación</strong>
+        <p style="font-size:.82rem;color:var(--ink-soft);margin:8px 0 14px">
+            Es la única vez que se muestran. Cada uno sirve una sola vez y te permite entrar si pierdes el teléfono.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px">
+            @foreach (var codigo in Model.CodigosRecuperacionNuevos)
+            {
+                <code style="background:#fff;border:1px solid var(--border);border-radius:6px;padding:10px;text-align:center;font-size:.9rem;font-weight:600;letter-spacing:.06em">@codigo</code>
+            }
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="panel" style="padding:28px;height:100%">
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Correo electrónico</h3>
+
+            <div class="detail-item" style="margin-bottom:14px">
+                <label>Dirección</label>
+                <div class="val" style="font-weight:600">@Model.Correo</div>
+            </div>
+
+            @if (Model.CorreoConfirmado)
+            {
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(22,163,74,.08);color:#15803d;font-weight:600;font-size:.85rem">
+                    <i class="bi bi-patch-check-fill"></i> Correo confirmado
+                </div>
+            }
+            else
+            {
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(217,119,6,.08);color:#b45309;font-weight:600;font-size:.85rem">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Pendiente de confirmar
+                </div>
+                <form asp-action="ReenviarConfirmacion" method="post" style="margin-top:16px">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@Model.Correo" />
+                    <button type="submit" class="btn-ghost">Reenviar enlace de confirmación</button>
+                </form>
+            }
+
+            <p style="font-size:.75rem;color:var(--ink-muted);margin-top:20px;line-height:1.5;background:var(--paper-2);padding:12px;border-radius:8px;border:1px solid var(--border)">
+                <strong>Canal de correo:</strong> @Model.DescripcionSmtp
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-4">
+        <div class="panel" style="padding:28px;height:100%">
+            <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:14px">Verificación en dos pasos (TOTP)</h3>
+
+            @if (Model.MfaHabilitado)
+            {
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(22,163,74,.08);color:#15803d;font-weight:600;font-size:.85rem">
+                    <i class="bi bi-shield-check"></i> Activa
+                </div>
+
+                <p style="font-size:.85rem;color:var(--ink-soft);margin:16px 0 6px">
+                    Códigos de recuperación disponibles: <strong>@Model.CodigosRecuperacionRestantes</strong>
+                </p>
+
+                <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+                    <form asp-action="RegenerarCodigosRecuperacion" method="post" style="margin:0">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn-ghost"><i class="bi bi-arrow-repeat"></i> Regenerar códigos</button>
+                    </form>
+                    <a asp-action="DesactivarMfa" class="btn-ghost" style="color:#b91c1c;border-color:#fecaca">
+                        <i class="bi bi-shield-slash"></i> Desactivar
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div style="display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(120,113,108,.08);color:#57534e;font-weight:600;font-size:.85rem">
+                    <i class="bi bi-shield-slash"></i> Inactiva
+                </div>
+
+                <p style="font-size:.85rem;color:var(--ink-soft);margin:16px 0">
+                    Añade un segundo factor con Google Authenticator, Microsoft Authenticator o Authy.
+                    Tu contraseña dejará de bastar para entrar a la cuenta.
+                </p>
+
+                <a asp-action="ActivarMfa" class="btn-main" style="display:inline-flex">
+                    <i class="bi bi-shield-plus"></i> Activar verificación en dos pasos
+                </a>
+            }
+
+            <p style="font-size:.72rem;color:var(--ink-muted);margin-top:22px;line-height:1.5">
+                El secreto TOTP se guarda cifrado con Data Protection, nunca en texto plano.
+                Se aceptan códigos con ±30 s de desfase de reloj y ninguno puede reutilizarse.
+            </p>
+        </div>
+    </div>
+</div>

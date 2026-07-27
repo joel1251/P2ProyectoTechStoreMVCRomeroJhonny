@@ -1,0 +1,40 @@
+@model List<TechStoreMVC.Controllers.ResumenAuditoria>
+@{
+    ViewData["Title"] = "Resumen de auditoría";
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title"><i class="bi bi-bar-chart" style="color:var(--accent);margin-right:8px"></i>Resumen de auditoría</div>
+        <div class="phead-sub">@ViewBag.TotalRegistros eventos registrados en total</div>
+    </div>
+    <a asp-action="Index" class="btn-ghost"><i class="bi bi-arrow-left"></i> Ver bitácora</a>
+</div>
+
+<div class="panel" style="padding:0;overflow-x:auto">
+    <table class="table" style="width:100%;font-size:.85rem;margin:0">
+        <thead>
+            <tr>
+                <th>Acción</th>
+                <th>Resultado</th>
+                <th style="text-align:right">Eventos</th>
+                <th>Último registro (UTC)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="4" style="text-align:center;padding:28px;color:var(--ink-muted)">Aún no hay eventos auditados.</td></tr>
+            }
+            @foreach (var fila in Model)
+            {
+                <tr>
+                    <td><strong>@fila.Accion</strong></td>
+                    <td>@fila.Resultado</td>
+                    <td style="text-align:right;font-weight:700">@fila.Cantidad</td>
+                    <td style="font-family:'DM Mono',monospace;font-size:.78rem">@fila.UltimaVez.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

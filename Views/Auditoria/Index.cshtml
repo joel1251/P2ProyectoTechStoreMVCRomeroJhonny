@@ -1,0 +1,115 @@
+@model List<TechStoreMVC.Models.AuditLog>
+@{
+    ViewData["Title"] = "Auditoría";
+    int pagina = ViewBag.Pagina;
+    int totalPaginas = ViewBag.TotalPaginas;
+    var acciones = ViewBag.Acciones as List<string> ?? new List<string>();
+
+    string ColorResultado(string r) => r switch
+    {
+        "Exito" => "#15803d",
+        "Fallo" => "#b91c1c",
+        "Denegado" => "#b45309",
+        _ => "#57534e"
+    };
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title"><i class="bi bi-journal-text" style="color:var(--accent);margin-right:8px"></i>Bitácora de auditoría</div>
+        <div class="phead-sub">@ViewBag.Total registros — usuario, acción, entidad, fecha, IP y resultado</div>
+    </div>
+    <a asp-action="Resumen" class="btn-ghost"><i class="bi bi-bar-chart"></i> Resumen</a>
+</div>
+
+<div class="panel" style="padding:20px;margin-bottom:18px">
+    <form method="get" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end">
+        <div style="flex:1;min-width:180px">
+            <label class="form-label" style="font-size:.78rem;font-weight:700">Acción</label>
+            <select name="accion" class="form-input" style="height:40px">
+                <option value="">Todas</option>
+                @foreach (var a in acciones)
+                {
+                    <option value="@a" selected="@(ViewBag.FiltroAccion as string == a)">@a</option>
+                }
+            </select>
+        </div>
+        <div style="flex:1;min-width:150px">
+            <label class="form-label" style="font-size:.78rem;font-weight:700">Resultado</label>
+            <select name="resultado" class="form-input" style="height:40px">
+                <option value="">Todos</option>
+                @foreach (var r in new[] { "Exito", "Fallo", "Denegado" })
+                {
+                    <option value="@r" selected="@(ViewBag.FiltroResultado as string == r)">@r</option>
+                }
+            </select>
+        </div>
+        <div style="flex:1;min-width:180px">
+            <label class="form-label" style="font-size:.78rem;font-weight:700">Usuario</label>
+            <input name="usuario" value="@ViewBag.FiltroUsuario" class="form-input" style="height:40px" placeholder="correo o nombre" />
+        </div>
+        <button type="submit" class="btn-main" style="height:40px"><i class="bi bi-funnel"></i> Filtrar</button>
+        <a asp-action="Index" class="btn-ghost" style="height:40px;display:inline-flex;align-items:center">Limpiar</a>
+    </form>
+</div>
+
+<div class="panel" style="padding:0;overflow-x:auto">
+    <table class="table" style="width:100%;font-size:.82rem;margin:0">
+        <thead>
+            <tr>
+                <th style="white-space:nowrap">Fecha (UTC)</th>
+                <th>Usuario</th>
+                <th>Acción</th>
+                <th>Entidad</th>
+                <th>Resultado</th>
+                <th>IP</th>
+                <th>Detalle</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Count == 0)
+            {
+                <tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink-muted)">Sin registros para el filtro aplicado.</td></tr>
+            }
+            @foreach (var log in Model)
+            {
+                <tr>
+                    <td style="white-space:nowrap;font-family:'DM Mono',monospace;font-size:.75rem">@log.Fecha.ToString("dd/MM/yy HH:mm:ss")</td>
+                    <td style="max-width:190px;overflow:hidden;text-overflow:ellipsis">@log.Usuario</td>
+                    <td><strong>@log.Accion</strong></td>
+                    <td style="font-size:.78rem;color:var(--ink-soft)">
+                        @log.Entidad@(string.IsNullOrEmpty(log.EntidadId) ? "" : $" #{log.EntidadId}")
+                    </td>
+                    <td><span style="font-weight:700;color:@ColorResultado(log.Resultado)">@log.Resultado</span></td>
+                    <td style="font-family:'DM Mono',monospace;font-size:.74rem">@log.IpOrigen</td>
+                    <td style="max-width:340px;font-size:.78rem;color:var(--ink-soft)">@log.Detalle</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if (totalPaginas > 1)
+{
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;margin-top:20px">
+        @if (pagina > 1)
+        {
+            <a class="btn-ghost" asp-action="Index" asp-route-pagina="@(pagina - 1)"
+               asp-route-accion="@ViewBag.FiltroAccion" asp-route-resultado="@ViewBag.FiltroResultado"
+               asp-route-usuario="@ViewBag.FiltroUsuario">&laquo; Anterior</a>
+        }
+        <span style="font-size:.85rem;color:var(--ink-soft)">Página @pagina de @totalPaginas</span>
+        @if (pagina < totalPaginas)
+        {
+            <a class="btn-ghost" asp-action="Index" asp-route-pagina="@(pagina + 1)"
+               asp-route-accion="@ViewBag.FiltroAccion" asp-route-resultado="@ViewBag.FiltroResultado"
+               asp-route-usuario="@ViewBag.FiltroUsuario">Siguiente &raquo;</a>
+        }
+    </div>
+}
+
+<p style="font-size:.74rem;color:var(--ink-muted);margin-top:22px;line-height:1.6;background:var(--paper-2);padding:14px;border-radius:8px;border:1px solid var(--border)">
+    <strong>Sobre esta bitácora.</strong> Es de solo lectura: no se edita ni se borra desde la aplicación, y no tiene
+    borrado lógico. El servicio de auditoría redacta automáticamente cualquier contraseña, token, secreto o número de
+    tarjeta antes de escribir el campo Detalle, de modo que la evidencia nunca se convierte en una filtración.
+</p>

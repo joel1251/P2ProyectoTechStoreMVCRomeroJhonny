@@ -1,0 +1,171 @@
+@model TechStoreMVC.Models.Venta
+@{
+    ViewData["Title"] = $"Pedido #{Model.Id}";
+
+    var colores = new Dictionary<TechStoreMVC.Models.EstadoVenta, (string Fondo, string Texto, string Icono)>
+    {
+        [TechStoreMVC.Models.EstadoVenta.Pendiente]   = ("rgba(37,99,235,.08)",  "#1d4ed8", "hourglass-split"),
+        [TechStoreMVC.Models.EstadoVenta.Pagada]      = ("rgba(22,163,74,.08)",  "#15803d", "check-circle-fill"),
+        [TechStoreMVC.Models.EstadoVenta.Cancelada]   = ("rgba(120,113,108,.08)","#57534e", "x-circle"),
+        [TechStoreMVC.Models.EstadoVenta.Fallida]     = ("rgba(220,38,38,.08)",  "#b91c1c", "exclamation-octagon-fill"),
+        [TechStoreMVC.Models.EstadoVenta.Expirada]    = ("rgba(217,119,6,.08)",  "#b45309", "clock-history"),
+        [TechStoreMVC.Models.EstadoVenta.Reembolsada] = ("rgba(124,58,237,.08)", "#6d28d9", "arrow-counterclockwise")
+    };
+
+    var estilo = colores[Model.Estado];
+}
+
+<div class="phead">
+    <div>
+        <div class="phead-title"><i class="bi bi-receipt" style="color:var(--accent);margin-right:8px"></i>Pedido #@Model.Id</div>
+        <div class="phead-sub">Seguimiento del ciclo de vida del pago</div>
+    </div>
+    <a asp-controller="Carrito" asp-action="Index" class="btn-ghost"><i class="bi bi-arrow-left"></i> Volver al carrito</a>
+</div>
+
+<div class="panel" style="padding:28px;margin-bottom:20px">
+    <div style="display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:@estilo.Fondo;color:@estilo.Texto;font-weight:700;font-size:.95rem">
+        <i class="bi bi-@estilo.Icono"></i> @Model.Estado
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.MotivoEstado))
+    {
+        <p style="margin:14px 0 0;font-size:.86rem;color:var(--ink-soft)">@Model.MotivoEstado</p>
+    }
+
+    <div class="detail-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin-top:24px">
+        <div class="detail-item">
+            <label>Total del pedido</label>
+            <div class="val" style="font-weight:700;font-size:1.15rem;color:var(--accent)">$@Model.Total.ToString("N2")</div>
+        </div>
+        <div class="detail-item">
+            <label>Monto pagado</label>
+            <div class="val" style="font-weight:600">$@Model.MontoPagado.ToString("N2")</div>
+        </div>
+        <div class="detail-item">
+            <label>Pasarela</label>
+            <div class="val" style="font-weight:600">@(Model.ProveedorPago ?? "—")</div>
+        </div>
+        <div class="detail-item">
+            <label>Método de pago</label>
+            <div class="val" style="font-weight:600">@(Model.MetodoPago?.Nombre ?? "—")</div>
+        </div>
+        <div class="detail-item">
+            <label>Creado</label>
+            <div class="val">@Model.FechaCreacion.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss")</div>
+        </div>
+        <div class="detail-item">
+            <label>@(Model.Estado == TechStoreMVC.Models.EstadoVenta.Pendiente ? "Reserva vence" : "Pagado")</label>
+            <div class="val">
+                @if (Model.Estado == TechStoreMVC.Models.EstadoVenta.Pendiente)
+                {
+                    @(Model.FechaExpiracionReserva?.ToLocalTime().ToString("dd/MM/yyyy HH:mm") ?? "—")
+                }
+                else
+                {
+                    @(Model.FechaPago?.ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") ?? "—")
+                }
+            </div>
+        </div>
+        <div class="detail-item">
+            <label>Stock liberado</label>
+            <div class="val" style="font-weight:600">@(Model.StockLiberado ? "Sí" : "No")</div>
+        </div>
+        <div class="detail-item">
+            <label>Clave de idempotencia</label>
+            <div class="val" style="font-family:'DM Mono',monospace;font-size:.75rem;word-break:break-all">@Model.ClaveIdempotencia</div>
+        </div>
+    </div>
+
+    @if (Model.Estado == TechStoreMVC.Models.EstadoVenta.Pendiente)
+    {
+        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+            <form asp-action="Reintentar" method="post" style="margin:0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn-main"><i class="bi bi-arrow-repeat"></i> Reintentar la captura</button>
+            </form>
+            <form asp-action="Cancelar" method="post" style="margin:0">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <button type="submit" class="btn-ghost"><i class="bi bi-x-circle"></i> Cancelar y liberar stock</button>
+            </form>
+        </div>
+    }
+    else if (Model.Estado == TechStoreMVC.Models.EstadoVenta.Pagada)
+    {
+        <a asp-controller="Carrito" asp-action="Confirmacion" asp-route-id="@Model.Id" class="btn-main" style="margin-top:24px;display:inline-flex">
+            <i class="bi bi-file-earmark-text"></i> Ver comprobante
+        </a>
+    }
+</div>
+
+<!-- Detalle -->
+<div class="panel" style="padding:28px;margin-bottom:20px">
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:10px">Detalle del pedido</h3>
+    <div style="overflow-x:auto">
+        <table class="table" style="width:100%;font-size:.87rem">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th style="text-align:right">Cantidad</th>
+                    <th style="text-align:right">Precio unitario</th>
+                    <th style="text-align:right">Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var detalle in Model.Detalles ?? new List<TechStoreMVC.Models.DetalleVenta>())
+                {
+                    <tr>
+                        <td>@(detalle.Producto?.Nombre ?? $"Producto {detalle.ProductoId}")</td>
+                        <td style="text-align:right">@detalle.Cantidad</td>
+                        <td style="text-align:right">$@detalle.PrecioUnitario.ToString("N2")</td>
+                        <td style="text-align:right;font-weight:600">$@detalle.Subtotal.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Bitácora de intentos de pago -->
+<div class="panel" style="padding:28px">
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:6px;border-bottom:1px solid var(--border);padding-bottom:10px">
+        Transacciones de pago
+    </h3>
+    <p style="font-size:.78rem;color:var(--ink-muted);margin:10px 0 16px">
+        Cada intento queda persistido con su clave de idempotencia. Reintentar no genera un cobro nuevo si la orden ya fue capturada.
+    </p>
+
+    <div style="overflow-x:auto">
+        <table class="table" style="width:100%;font-size:.83rem">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Proveedor</th>
+                    <th>Estado</th>
+                    <th style="text-align:right">Monto</th>
+                    <th>Referencia externa</th>
+                    <th>Fecha</th>
+                    <th>Resultado / error</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var trx in (Model.Transacciones ?? new List<TechStoreMVC.Models.TransaccionPago>()).OrderBy(t => t.Id))
+                {
+                    <tr>
+                        <td>@trx.NumeroIntento</td>
+                        <td>@trx.Proveedor</td>
+                        <td><strong>@trx.Estado</strong></td>
+                        <td style="text-align:right">$@trx.Monto.ToString("N2") @trx.Moneda</td>
+                        <td style="font-family:'DM Mono',monospace;font-size:.74rem;word-break:break-all">@(trx.ReferenciaExterna ?? "—")</td>
+                        <td>@trx.FechaCreacion.ToLocalTime().ToString("dd/MM HH:mm:ss")</td>
+                        <td style="max-width:260px;font-size:.78rem;color:var(--ink-soft)">
+                            @(trx.MensajeError ?? (trx.Resultado != null && trx.Resultado.StartsWith("http") ? "(enlace de aprobación)" : trx.Resultado) ?? "—")
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

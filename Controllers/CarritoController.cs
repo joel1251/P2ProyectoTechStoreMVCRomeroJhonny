@@ -1,40 +1,56 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text.Json;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using TechStoreMVC.Data;
 using TechStoreMVC.Models;
+using TechStoreMVC.Services;
 using TechStoreMVC.ViewModels;
 
 namespace TechStoreMVC.Controllers
 {
-    [Authorize]
+    /// <summary>
+    /// Carrito y checkout.
+    ///
+    /// AUTORIZACIÓN: la clase entera exige el rol <c>Cliente</c>. Comprar es una
+    /// acción del comprador; un administrador o un vendedor que quiera registrar
+    /// una venta lo hace por el módulo Ventas, no simulando ser cliente.
+    ///
+    /// GET SIN ESCRITURA: ninguna acción GET modifica la base. El perfil de
+    /// Cliente ya no se crea "defensivamente" al abrir el checkout —eso convertía
+    /// una simple visita en una inserción— sino que se exige que exista, y se
+    /// crea únicamente en el POST que inicia el pago.
+    /// </summary>
+    [Authorize(Roles = "Cliente")]
     public class CarritoController : Controller
     {
+        private const string ClaveSesionCarrito = "Carrito";
+        private const string ClaveSesionIdempotencia = "CheckoutIdempotencia";
+
         private readonly AppDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly ICheckoutService _checkout;
+        private readonly IAuditService _auditoria;
 
-        public CarritoController(AppDbContext context, UserManager<ApplicationUser> userManager)
+        public CarritoController(
+            AppDbContext context,
+            UserManager<ApplicationUser> userManager,
+            ICheckoutService checkout,
+            IAuditService auditoria)
         {
             _context = context;
             _userManager = userManager;
+            _checkout = checkout;
+            _auditoria = auditoria;
         }
 
-        // Helpers para manejar el carrito en Sesión
+        // ── Carrito en sesión ─────────────────────────────────────────────
         private CarritoViewModel GetCarrito()
         {
-            var json = HttpContext.Session.GetString("Carrito");
-            if (string.IsNullOrEmpty(json))
-            {
-                return new CarritoViewModel();
-            }
+            var json = HttpContext.Session.GetString(ClaveSesionCarrito);
+            if (string.IsNullOrEmpty(json)) return new CarritoViewModel();
+
             try
             {
                 return JsonSerializer.Deserialize<CarritoViewModel>(json) ?? new CarritoViewModel();
@@ -46,26 +62,25 @@ namespace TechStoreMVC.Controllers
         }
 
         private void SaveCarrito(CarritoViewModel carrito)
-        {
-            var json = JsonSerializer.Serialize(carrito);
-            HttpContext.Session.SetString("Carrito", json);
-        }
+            => HttpContext.Session.SetString(ClaveSesionCarrito, JsonSerializer.Serialize(carrito));
 
         // GET: /Carrito
-        public IActionResult Index()
-        {
-            var carrito = GetCarrito();
-            return View(carrito);
-        }
+        public IActionResult Index() => View(GetCarrito());
 
         // POST: /Carrito/Agregar
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Agregar(int productoId, int cantidad = 1)
         {
+            if (cantidad <= 0)
+            {
+                TempData["Error"] = "La cantidad debe ser mayor que cero.";
+                return RedirectToAction("Details", "Tienda", new { id = productoId });
+            }
+
             var producto = await _context.Productos
-                .Include(p => p.Categoria)
-                .FirstOrDefaultAsync(p => p.Id == productoId && p.Activo);
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == productoId);
 
             if (producto == null)
             {
@@ -81,12 +96,7 @@ namespace TechStoreMVC.Controllers
 
             var carrito = GetCarrito();
             var itemExistente = carrito.Items.FirstOrDefault(i => i.ProductoId == productoId);
-
-            int cantidadFinal = cantidad;
-            if (itemExistente != null)
-            {
-                cantidadFinal = itemExistente.Cantidad + cantidad;
-            }
+            var cantidadFinal = itemExistente != null ? itemExistente.Cantidad + cantidad : cantidad;
 
             if (cantidadFinal > producto.Stock)
             {
@@ -97,6 +107,7 @@ namespace TechStoreMVC.Controllers
             if (itemExistente != null)
             {
                 itemExistente.Cantidad = cantidadFinal;
+                itemExistente.PrecioUnitario = producto.Precio;   // refresca el precio mostrado
             }
             else
             {
@@ -119,12 +130,11 @@ namespace TechStoreMVC.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ActualizarCantidad(int productoId, int cantidad)
         {
-            if (cantidad <= 0)
-            {
-                return RedirectToAction(nameof(Quitar), new { productoId });
-            }
+            if (cantidad <= 0) return RedirectToAction(nameof(Quitar), new { productoId });
 
-            var producto = await _context.Productos.FirstOrDefaultAsync(p => p.Id == productoId && p.Activo);
+            var producto = await _context.Productos.AsNoTracking()
+                .FirstOrDefaultAsync(p => p.Id == productoId);
+
             if (producto == null)
             {
                 TempData["Error"] = "Producto no encontrado.";
@@ -142,6 +152,7 @@ namespace TechStoreMVC.Controllers
             if (item != null)
             {
                 item.Cantidad = cantidad;
+                item.PrecioUnitario = producto.Precio;
                 SaveCarrito(carrito);
                 TempData["Success"] = "Cantidad actualizada.";
             }
@@ -165,189 +176,188 @@ namespace TechStoreMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: /Carrito/Checkout
-        [Authorize]
+        // ══════════════════════════════════════════════════════════════════
+        //  CHECKOUT
+        // ══════════════════════════════════════════════════════════════════
+
+        /// <summary>
+        /// GET: /Carrito/Checkout — SOLO LECTURA.
+        ///
+        /// Revaloriza el carrito contra la base y emite la clave de idempotencia
+        /// que viajará en el formulario. La clave se guarda además en la sesión
+        /// para que recargar la página (F5) no genere una clave nueva y, por
+        /// tanto, no habilite una segunda compra del mismo pedido.
+        /// </summary>
+        [HttpGet]
         public async Task<IActionResult> Checkout()
         {
             var carrito = GetCarrito();
-            if (!carrito.Items.Any())
+            if (carrito.Items.Count == 0)
             {
                 TempData["Error"] = "Tu carrito de compras está vacío.";
                 return RedirectToAction(nameof(Index));
             }
 
-            var userId = _userManager.GetUserId(User);
-            var cliente = await _context.Clientes
-                .FirstOrDefaultAsync(c => c.ApplicationUserId == userId && c.Activo);
+            var userId = _userManager.GetUserId(User)!;
 
-            // Crear perfil de cliente si no existe (defensivo)
-            if (cliente == null)
+            var clave = HttpContext.Session.GetString(ClaveSesionIdempotencia);
+            if (string.IsNullOrWhiteSpace(clave))
             {
-                var appUser = await _userManager.GetUserAsync(User);
-                cliente = new Cliente
-                {
-                    Nombre = appUser?.NombreCompleto ?? appUser?.UserName ?? "Cliente Comprador",
-                    Cedula = "0999999999",
-                    Telefono = appUser?.PhoneNumber ?? "+593-99-999-9999",
-                    Activo = true,
-                    FechaCreacion = DateTime.UtcNow,
-                    ApplicationUserId = userId
-                };
-                _context.Clientes.Add(cliente);
-                await _context.SaveChangesAsync();
+                clave = Guid.NewGuid().ToString("N");
+                HttpContext.Session.SetString(ClaveSesionIdempotencia, clave);
             }
 
-            ViewBag.Cliente = cliente;
-            ViewBag.MetodosPago = new SelectList(
-                await _context.MetodosPago.Where(m => m.Activo).OrderBy(m => m.Nombre).ToListAsync(),
-                "Id", "Nombre"
-            );
+            var resumen = await _checkout.PrepararResumenAsync(userId, carrito, clave);
 
-            return View(carrito);
+            if (resumen.Cliente == null)
+            {
+                // No se crea el perfil aquí: un GET no debe escribir. Se avisa y
+                // el POST de inicio de pago lo creará si hace falta.
+                ViewBag.AvisoPerfil =
+                    "Tu usuario aún no tiene perfil de Cliente. Se creará automáticamente al confirmar la compra.";
+            }
+
+            await _auditoria.RegistrarAsync(
+                AccionAuditoria.CheckoutIniciado, ResultadoAuditoria.Exito, "Carrito", null,
+                $"Resumen de checkout con {resumen.Lineas.Count} lineas por {resumen.Total:F2} USD.");
+
+            return View(resumen);
         }
 
-        // POST: /Carrito/ConfirmarCheckout
+        /// <summary>
+        /// POST: /Carrito/IniciarPago — crea la venta pendiente, reserva stock y
+        /// abre la orden en la pasarela. Único punto donde el checkout escribe.
+        /// </summary>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize]
-        public async Task<IActionResult> ConfirmarCheckout(int metodoPagoId)
+        public async Task<IActionResult> IniciarPago(
+            int metodoPagoId, string proveedor, string claveIdempotencia)
         {
             var carrito = GetCarrito();
-            if (!carrito.Items.Any())
+            if (carrito.Items.Count == 0)
             {
                 TempData["Error"] = "Tu carrito de compras está vacío.";
                 return RedirectToAction(nameof(Index));
             }
 
-            var userId = _userManager.GetUserId(User);
-            var cliente = await _context.Clientes
-                .FirstOrDefaultAsync(c => c.ApplicationUserId == userId && c.Activo);
-
-            if (cliente == null)
+            // La clave debe ser exactamente la emitida en el GET: así un POST
+            // fabricado a mano con otra clave no puede duplicar la compra.
+            var claveEnSesion = HttpContext.Session.GetString(ClaveSesionIdempotencia);
+            if (string.IsNullOrWhiteSpace(claveEnSesion) ||
+                !string.Equals(claveEnSesion, claveIdempotencia, StringComparison.Ordinal))
             {
-                var appUser = await _userManager.GetUserAsync(User);
-                cliente = new Cliente
-                {
-                    Nombre = appUser?.NombreCompleto ?? appUser?.UserName ?? "Cliente Comprador",
-                    Cedula = "0999999999",
-                    Telefono = appUser?.PhoneNumber ?? "+593-99-999-9999",
-                    Activo = true,
-                    FechaCreacion = DateTime.UtcNow,
-                    ApplicationUserId = userId
-                };
-                _context.Clientes.Add(cliente);
-                await _context.SaveChangesAsync();
-            }
-
-            var metodoPago = await _context.MetodosPago.FirstOrDefaultAsync(m => m.Id == metodoPagoId && m.Activo);
-            if (metodoPago == null)
-            {
-                TempData["Error"] = "Por favor selecciona un método de pago válido.";
+                TempData["Error"] = "La sesión de compra expiró o no es válida. Revisa tu carrito y vuelve a confirmar.";
                 return RedirectToAction(nameof(Checkout));
             }
 
-            using (var transaction = await _context.Database.BeginTransactionAsync())
+            var userId = _userManager.GetUserId(User)!;
+            await AsegurarPerfilClienteAsync(userId);
+
+            var urlRetorno = Url.Action("Retorno", "Pagos", null, Request.Scheme)!;
+            var urlCancelacion = Url.Action("Cancelacion", "Pagos", null, Request.Scheme)!;
+
+            var resultado = await _checkout.IniciarPagoAsync(
+                userId, carrito, metodoPagoId, proveedor, claveIdempotencia,
+                urlRetorno, urlCancelacion);
+
+            if (!resultado.Exito)
             {
-                try
-                {
-                    // 1. Crear la venta
-                    var venta = new Venta
-                    {
-                        ClienteId = cliente.Id,
-                        MetodoPagoId = metodoPagoId,
-                        Total = carrito.TotalGeneral,
-                        FechaVenta = DateTime.UtcNow,
-                        FechaCreacion = DateTime.UtcNow,
-                        Activo = true
-                    };
-
-                    _context.Ventas.Add(venta);
-                    await _context.SaveChangesAsync(); // Generar Venta.Id
-
-                    // 2. Procesar detalles y stock
-                    var detalles = new List<DetalleVenta>();
-                    foreach (var item in carrito.Items)
-                    {
-                        var producto = await _context.Productos.FirstOrDefaultAsync(p => p.Id == item.ProductoId && p.Activo);
-                        if (producto == null)
-                        {
-                            throw new Exception($"El producto '{item.NombreProducto}' ya no se encuentra disponible.");
-                        }
-
-                        if (producto.Stock < item.Cantidad)
-                        {
-                            throw new Exception($"Stock insuficiente para '{producto.Nombre}'. Disponible: {producto.Stock}, Solicitado: {item.Cantidad}.");
-                        }
-
-                        // Decrementar stock
-                        producto.Stock -= item.Cantidad;
-                        _context.Update(producto);
-
-                        // Crear detalle
-                        var detalle = new DetalleVenta
-                        {
-                            VentaId = venta.Id,
-                            ProductoId = item.ProductoId,
-                            Cantidad = item.Cantidad,
-                            PrecioUnitario = item.PrecioUnitario,
-                            Subtotal = item.Subtotal,
-                            Activo = true,
-                            FechaCreacion = DateTime.UtcNow
-                        };
-                        detalles.Add(detalle);
-
-                        // Registrar Movimiento de Inventario
-                        var movimiento = new MovimientoInventario
-                        {
-                            ProductoId = item.ProductoId,
-                            Cantidad = item.Cantidad,
-                            TipoMovimiento = "Salida",
-                            Motivo = "Venta a cliente",
-                            ReferenciaId = venta.Id,
-                            FechaCreacion = DateTime.UtcNow,
-                            Activo = true
-                        };
-                        _context.MovimientosInventario.Add(movimiento);
-                    }
-
-                    await _context.DetalleVentas.AddRangeAsync(detalles);
-                    await _context.SaveChangesAsync();
-
-                    await transaction.CommitAsync();
-
-                    // Limpiar carrito de la sesión
-                    HttpContext.Session.Remove("Carrito");
-
-                    TempData["Success"] = "¡Tu compra ha sido procesada de manera exitosa!";
-                    return RedirectToAction("Confirmacion", new { id = venta.Id });
-                }
-                catch (Exception ex)
-                {
-                    await transaction.RollbackAsync();
-                    TempData["Error"] = $"Error al procesar la compra: {ex.Message}";
-                    return RedirectToAction(nameof(Index));
-                }
+                TempData["Error"] = resultado.Error;
+                if (resultado.Advertencias.Count > 0)
+                    TempData["Advertencias"] = JsonSerializer.Serialize(resultado.Advertencias);
+                return RedirectToAction(nameof(Checkout));
             }
+
+            // El pedido quedó registrado: la clave usada ya no puede reutilizarse.
+            HttpContext.Session.Remove(ClaveSesionIdempotencia);
+
+            if (resultado.YaPagada)
+            {
+                HttpContext.Session.Remove(ClaveSesionCarrito);
+                TempData["Success"] = resultado.Mensaje;
+                return RedirectToAction(nameof(Confirmacion), new { id = resultado.VentaId });
+            }
+
+            // El carrito se limpia solo cuando el pago se confirma; si el cliente
+            // abandona la pasarela conserva sus productos.
+            if (!string.IsNullOrWhiteSpace(resultado.UrlAprobacion))
+            {
+                HttpContext.Session.SetInt32("VentaEnCurso", resultado.VentaId!.Value);
+                return Redirect(resultado.UrlAprobacion);
+            }
+
+            TempData["Success"] = resultado.Mensaje;
+            return RedirectToAction("Estado", "Pagos", new { id = resultado.VentaId });
+        }
+
+        /// <summary>POST: /Carrito/CancelarPedido — libera el stock reservado.</summary>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CancelarPedido(int id)
+        {
+            var userId = _userManager.GetUserId(User)!;
+            var resultado = await _checkout.CancelarAsync(userId, id, "Cancelado por el cliente desde el carrito.");
+
+            if (resultado.Exito) TempData["Success"] = resultado.Mensaje;
+            else TempData["Error"] = resultado.Error;
+
+            return RedirectToAction(nameof(Index));
         }
 
         // GET: /Carrito/Confirmacion/5
+        [HttpGet]
         public async Task<IActionResult> Confirmacion(int id)
         {
             var venta = await _context.Ventas
+                .AsNoTracking()
                 .Include(v => v.Cliente)
                 .Include(v => v.MetodoPago)
+                .Include(v => v.Transacciones)
                 .Include(v => v.Detalles)!.ThenInclude(d => d.Producto)
-                .FirstOrDefaultAsync(v => v.Id == id && v.Activo);
+                .FirstOrDefaultAsync(v => v.Id == id);
 
             if (venta == null) return NotFound();
 
             var userId = _userManager.GetUserId(User);
             if (venta.Cliente?.ApplicationUserId != userId)
             {
-                return Forbid(); // Prevenir acceso no autorizado
+                await _auditoria.RegistrarAsync(
+                    AccionAuditoria.AccesoDenegado, ResultadoAuditoria.Denegado, "Venta", id.ToString(),
+                    "Intento de ver la confirmacion de un pedido ajeno.");
+                return Forbid();
             }
 
             return View(venta);
+        }
+
+        // ── Helpers ───────────────────────────────────────────────────────
+
+        /// <summary>
+        /// Crea el perfil de Cliente si el usuario aún no lo tiene. Se invoca
+        /// solo desde acciones POST.
+        /// </summary>
+        private async Task AsegurarPerfilClienteAsync(string userId)
+        {
+            var existe = await _context.Clientes.AnyAsync(c => c.ApplicationUserId == userId);
+            if (existe) return;
+
+            var appUser = await _userManager.GetUserAsync(User);
+
+            _context.Clientes.Add(new Cliente
+            {
+                Nombre = appUser?.NombreCompleto ?? appUser?.UserName ?? "Cliente Comprador",
+                Cedula = "0999999999",
+                Telefono = appUser?.PhoneNumber ?? "+593-99-999-9999",
+                Activo = true,
+                FechaCreacion = DateTime.UtcNow,
+                ApplicationUserId = userId
+            });
+
+            await _context.SaveChangesAsync();
+
+            await _auditoria.RegistrarAsync(
+                AccionAuditoria.EntidadCreada, ResultadoAuditoria.Exito, "Cliente", userId,
+                "Perfil de Cliente creado automaticamente al iniciar el primer pago.");
         }
     }
 }

@@ -21,8 +21,16 @@
 </head>
 <body>
     <div class="card">
-        <i class="bi bi-envelope-check-fill icon"></i>
-        <h1>Confirmación</h1>
+        @if (ViewBag.Exito == true)
+        {
+            <i class="bi bi-envelope-check-fill icon"></i>
+            <h1>Correo confirmado</h1>
+        }
+        else
+        {
+            <i class="bi bi-envelope-exclamation-fill icon" style="color:#d97706"></i>
+            <h1>No se pudo confirmar</h1>
+        }
         <p>@ViewBag.Message</p>
         <a asp-action="Login">Iniciar sesión</a>
     </div>

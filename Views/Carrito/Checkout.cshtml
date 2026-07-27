@@ -1,7 +1,11 @@
-@model TechStoreMVC.ViewModels.CarritoViewModel
+@model TechStoreMVC.ViewModels.ResumenCheckoutViewModel
 @{
     ViewData["Title"] = "Confirmar Compra";
-    var cliente = ViewBag.Cliente as TechStoreMVC.Models.Cliente;
+    var advertenciasJson = TempData["Advertencias"] as string;
+    var advertencias = string.IsNullOrEmpty(advertenciasJson)
+        ? new List<string>()
+        : System.Text.Json.JsonSerializer.Deserialize<List<string>>(advertenciasJson) ?? new List<string>();
+    var primerDisponible = Model.Proveedores.FirstOrDefault(p => p.Disponible)?.Nombre;
 }
 
 <div class="phead">
@@ -9,97 +13,202 @@
         <div class="phead-title">
             <i class="bi bi-credit-card-2-front-fill" style="color:var(--accent);margin-right:8px"></i>Finalizar Compra
         </div>
-        <div class="phead-sub">Verifica tus datos y selecciona tu método de pago para completar la transacción</div>
+        <div class="phead-sub">Los precios y el stock se verifican contra la base de datos en este instante</div>
     </div>
-    <a asp-action="Index" class="btn-ghost">
-        <i class="bi bi-arrow-left"></i> Volver al Carrito
-    </a>
+    <a asp-action="Index" class="btn-ghost"><i class="bi bi-arrow-left"></i> Volver al Carrito</a>
 </div>
 
+@if (advertencias.Count > 0)
+{
+    <div class="panel" style="padding:18px;margin-bottom:20px;border-left:4px solid #d97706;background:rgba(217,119,6,.05)">
+        <strong style="color:#b45309"><i class="bi bi-exclamation-triangle-fill"></i> Los precios cambiaron desde que armaste el carrito</strong>
+        <ul style="margin:10px 0 0 18px;font-size:.85rem;color:var(--ink-soft)">
+            @foreach (var aviso in advertencias) { <li>@aviso</li> }
+        </ul>
+    </div>
+}
+
+@if (Model.VentaPendiente != null)
+{
+    <div class="panel" style="padding:18px;margin-bottom:20px;border-left:4px solid #2563eb;background:rgba(37,99,235,.04)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div>
+                <strong><i class="bi bi-hourglass-split"></i> Tienes el pedido #@Model.VentaPendiente.Id pendiente de pago</strong>
+                <div style="font-size:.82rem;color:var(--ink-soft);margin-top:4px">
+                    Mantiene stock reservado por $@Model.VentaPendiente.Total.ToString("N2").
+                    @if (Model.VentaPendiente.FechaExpiracionReserva.HasValue)
+                    {
+                        <span>La reserva vence el @Model.VentaPendiente.FechaExpiracionReserva.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm").</span>
+                    }
+                </div>
+            </div>
+            <div style="display:flex;gap:8px">
+                <a asp-controller="Pagos" asp-action="Estado" asp-route-id="@Model.VentaPendiente.Id" class="btn-ghost">Ver estado</a>
+                <form asp-action="CancelarPedido" method="post" style="margin:0">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.VentaPendiente.Id" />
+                    <button type="submit" class="btn-ghost">Cancelar y liberar stock</button>
+                </form>
+            </div>
+        </div>
+    </div>
+}
+
 <div class="row">
-    <!-- Información de Facturación -->
     <div class="col-md-7 mb-4">
-        <div class="panel" style="padding: 28px; margin-bottom: 20px;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
+        <div class="panel" style="padding:28px;margin-bottom:20px">
+            <h3 style="font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:10px">
                 Datos de Facturación del Cliente
             </h3>
 
-            @if (cliente != null)
+            @if (Model.Cliente != null)
             {
-                <div class="detail-grid" style="grid-template-columns: 1fr; gap: 16px;">
+                <div class="detail-grid" style="grid-template-columns:1fr;gap:16px">
                     <div class="detail-item">
                         <label>Nombre del Comprador</label>
-                        <div class="val" style="font-weight: 600;">@cliente.Nombre</div>
+                        <div class="val" style="font-weight:600">@Model.Cliente.Nombre</div>
                     </div>
                     <div class="detail-item">
                         <label>Cédula de Identidad</label>
-                        <div class="val" style="font-family: 'DM Mono', monospace; font-weight: 600;">@cliente.Cedula</div>
+                        <div class="val" style="font-family:'DM Mono',monospace;font-weight:600">@Model.Cliente.Cedula</div>
                     </div>
                     <div class="detail-item">
                         <label>Teléfono de Contacto</label>
-                        <div class="val" style="font-weight: 600;">@(cliente.Telefono ?? "No registrado")</div>
+                        <div class="val" style="font-weight:600">@(Model.Cliente.Telefono ?? "No registrado")</div>
                     </div>
                 </div>
-                
-                <p style="font-size: .78rem; color: var(--ink-muted); margin-top: 20px; line-height: 1.4; background: var(--paper-2); padding: 12px; border-radius: 8px; border: 1px solid var(--border);">
-                    <i class="bi bi-info-circle-fill"></i> Para modificar tus datos de facturación de cliente, ponte en contacto con administración o edítalos en la pestaña de perfil.
+            }
+            else
+            {
+                <p style="font-size:.85rem;color:var(--ink-soft);margin:0">
+                    <i class="bi bi-info-circle-fill"></i> @ViewBag.AvisoPerfil
                 </p>
             }
         </div>
 
-        <!-- Formulario de Pago -->
-        <div class="panel" style="padding: 28px;">
-            <h3 style="font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 10px;">
-                Método de Pago
+        <div class="panel" style="padding:28px">
+            <h3 style="font-size:1.15rem;font-weight:700;color:var(--ink);margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:10px">
+                Método y Pasarela de Pago
             </h3>
 
-            <form asp-controller="Pasarela" asp-action="Index" method="post" id="checkoutForm" onsubmit="deshabilitarBoton()">
-                @Html.AntiForgeryToken()
-
-                <div class="form-row">
-                    <label class="form-label" style="font-weight: 700;">Selecciona tu Método de Pago</label>
-                    <select name="metodoPagoId" asp-items="ViewBag.MetodosPago" class="form-input" style="height: 44px; padding: 10px 14px; font-weight: 600; cursor: pointer;"></select>
+            @if (!Model.SePuedeComprar)
+            {
+                <div style="padding:16px;border-radius:8px;background:rgba(220,38,38,.06);border:1px solid rgba(220,38,38,.2);font-size:.86rem;color:#b91c1c">
+                    <strong><i class="bi bi-x-octagon-fill"></i> No puedes continuar</strong>
+                    <div style="margin-top:6px">Hay productos sin stock suficiente o retirados del catálogo. Ajusta tu carrito.</div>
                 </div>
+                <a asp-action="Index" class="btn-main" style="width:100%;padding:12px;justify-content:center;margin-top:14px">Volver al carrito</a>
+            }
+            else
+            {
+                <form asp-action="IniciarPago" method="post" id="checkoutForm" onsubmit="deshabilitarBoton()">
+                    @Html.AntiForgeryToken()
+                    @* Clave de idempotencia emitida en el GET: barrera contra la doble compra *@
+                    <input type="hidden" name="claveIdempotencia" value="@Model.ClaveIdempotencia" />
 
-                <button type="submit" class="btn-main" id="btnConfirmar" style="width: 100%; padding: 12px; justify-content: center; font-size: .95rem; margin-top: 14px;">
-                    <i class="bi bi-lock-fill"></i> Confirmar y Registrar Venta
-                </button>
-            </form>
-            
-            <div id="procesando" style="display:none; margin-top: 14px; text-align: center; font-size: .88rem; color: var(--ink-soft); font-weight: 600;">
-                ⏳ Procesando compra en la base de datos... Por favor no cierres la ventana.
-            </div>
+                    <div class="form-row">
+                        <label class="form-label" style="font-weight:700">Método de Pago Registrado</label>
+                        <select name="metodoPagoId" class="form-input" style="height:44px;padding:10px 14px;font-weight:600;cursor:pointer" required>
+                            @foreach (var metodo in Model.MetodosPago)
+                            {
+                                <option value="@metodo.Id">@metodo.Nombre</option>
+                            }
+                        </select>
+                    </div>
+
+                    <div class="form-row" style="margin-top:16px">
+                        <label class="form-label" style="font-weight:700">Pasarela</label>
+                        <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px">
+                            @foreach (var proveedor in Model.Proveedores)
+                            {
+                                <label style="display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--border);border-radius:8px;cursor:@(proveedor.Disponible ? "pointer" : "not-allowed");opacity:@(proveedor.Disponible ? "1" : ".55")">
+                                    @if (proveedor.Disponible)
+                                    {
+                                        <input type="radio" name="proveedor" value="@proveedor.Nombre"
+                                               checked="@(primerDisponible == proveedor.Nombre)"
+                                               style="margin-top:3px" required />
+                                    }
+                                    else
+                                    {
+                                        <input type="radio" disabled style="margin-top:3px" />
+                                    }
+                                    <span>
+                                        <strong style="font-size:.9rem">@proveedor.Descripcion</strong>
+                                        @if (!proveedor.Disponible)
+                                        {
+                                            <span style="display:block;font-size:.75rem;color:var(--ink-muted);margin-top:2px">@proveedor.MotivoNoDisponible</span>
+                                        }
+                                    </span>
+                                </label>
+                            }
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-main" id="btnConfirmar" style="width:100%;padding:12px;justify-content:center;font-size:.95rem;margin-top:18px">
+                        <i class="bi bi-lock-fill"></i> Reservar stock e ir a pagar
+                    </button>
+                </form>
+
+                <p style="font-size:.75rem;color:var(--ink-muted);margin-top:14px;line-height:1.5">
+                    Al continuar se crea un pedido en estado <strong>Pendiente</strong> que reserva tu stock.
+                    Si no completas el pago, la reserva caduca y las unidades vuelven al inventario.
+                </p>
+
+                <div id="procesando" style="display:none;margin-top:14px;text-align:center;font-size:.88rem;color:var(--ink-soft);font-weight:600">
+                    ⏳ Creando tu pedido... no cierres la ventana.
+                </div>
+            }
         </div>
     </div>
 
-    <!-- Resumen de Compra -->
     <div class="col-md-5 mb-4">
-        <div class="panel" style="padding: 24px; background: rgba(232, 93, 53, 0.02); border-color: rgba(232, 93, 53, 0.15);">
-            <h4 style="font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin-bottom: 16px;">
-                Resumen del Pedido
+        <div class="panel" style="padding:24px;background:rgba(232,93,53,.02);border-color:rgba(232,93,53,.15)">
+            <h4 style="font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);margin-bottom:16px">
+                Resumen verificado contra la base
             </h4>
 
-            <div style="max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px; padding-right: 6px;">
-                @foreach (var item in Model.Items)
+            <div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;margin-bottom:18px;padding-right:6px">
+                @foreach (var linea in Model.Lineas)
                 {
-                    <div style="display: flex; justify-content: space-between; font-size: .85rem; padding-bottom: 8px; border-bottom: 1px solid rgba(0,0,0,0.03);">
-                        <div style="flex: 1; padding-right: 12px;">
-                            <span style="font-weight: 700; color: var(--ink);">@item.NombreProducto</span>
-                            <span style="display: block; font-size: .75rem; color: var(--ink-muted);">@item.Cantidad x $@item.PrecioUnitario.ToString("N2")</span>
+                    <div style="display:flex;justify-content:space-between;font-size:.85rem;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.03)">
+                        <div style="flex:1;padding-right:12px">
+                            <span style="font-weight:700;color:var(--ink)">@linea.NombreProducto</span>
+                            @if (linea.ProductoNoDisponible)
+                            {
+                                <span style="display:block;font-size:.72rem;color:#b91c1c;font-weight:600">Ya no está disponible</span>
+                            }
+                            else
+                            {
+                                <span style="display:block;font-size:.75rem;color:var(--ink-muted)">
+                                    @linea.Cantidad x $@linea.PrecioActual.ToString("N2")
+                                </span>
+                                @if (linea.PrecioCambio)
+                                {
+                                    <span style="display:block;font-size:.72rem;color:#b45309;font-weight:600">
+                                        Antes $@linea.PrecioEnCarrito.ToString("N2") — se cobrará el precio actual
+                                    </span>
+                                }
+                                @if (linea.StockInsuficiente)
+                                {
+                                    <span style="display:block;font-size:.72rem;color:#b91c1c;font-weight:600">
+                                        Solo quedan @linea.StockDisponible unidades
+                                    </span>
+                                }
+                            }
                         </div>
-                        <span style="font-weight: 700; color: var(--ink); white-space: nowrap;">$@item.Subtotal.ToString("N2")</span>
+                        <span style="font-weight:700;color:var(--ink);white-space:nowrap">$@linea.Subtotal.ToString("N2")</span>
                     </div>
                 }
             </div>
 
-            <div style="display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid var(--border); margin-bottom: 8px;">
-                <span style="font-size: .88rem; color: var(--ink-soft);">Artículos Totales:</span>
-                <span style="font-weight: 600; color: var(--ink);">@Model.TotalItems</span>
+            <div style="display:flex;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border);margin-bottom:8px">
+                <span style="font-size:.88rem;color:var(--ink-soft)">Artículos Totales:</span>
+                <span style="font-weight:600;color:var(--ink)">@Model.TotalItems</span>
             </div>
 
-            <div style="display: flex; justify-content: space-between; padding-top: 12px; border-top: 1px dashed var(--border); margin-bottom: 8px;">
-                <span style="font-weight: 700; color: var(--ink); font-size: .95rem;">Total General:</span>
-                <span style="font-size: 1.5rem; font-weight: 800; color: var(--accent); letter-spacing: -.02em;">$@Model.TotalGeneral.ToString("N2")</span>
+            <div style="display:flex;justify-content:space-between;padding-top:12px;border-top:1px dashed var(--border)">
+                <span style="font-weight:700;color:var(--ink);font-size:.95rem">Total a pagar:</span>
+                <span style="font-size:1.5rem;font-weight:800;color:var(--accent);letter-spacing:-.02em">$@Model.Total.ToString("N2")</span>
             </div>
         </div>
     </div>
@@ -108,11 +217,12 @@
 <script>
     function deshabilitarBoton() {
         const btn = document.getElementById('btnConfirmar');
-        const text = document.getElementById('procesando');
+        const texto = document.getElementById('procesando');
+        if (!btn) return;
         btn.disabled = true;
         btn.style.opacity = '0.5';
         btn.style.cursor = 'not-allowed';
         btn.innerHTML = '<i class="bi bi-hourglass-split"></i> Procesando...';
-        text.style.display = 'block';
+        if (texto) texto.style.display = 'block';
     }
 </script>
