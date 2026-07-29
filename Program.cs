@@ -238,11 +238,34 @@ using (var scope = app.Services.CreateScope())
         if (builder.Configuration.GetValue("Database:MigrateOnStartup", false))
         {
             var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-            await db.Database.MigrateAsync();
-            app.Logger.LogInformation("Migraciones aplicadas al arrancar.");
+            var retries = 5;
+            while (retries > 0)
+            {
+                try
+                {
+                    await db.Database.MigrateAsync();
+                    app.Logger.LogInformation("Migraciones aplicadas al arrancar.");
+                    break;
+                }
+                catch (Exception ex)
+                {
+                    retries--;
+                    if (retries == 0) throw;
+                    app.Logger.LogWarning(ex, $"Error de conexión a la BD, reintentando en 3s... ({retries} intentos restantes)");
+                    await Task.Delay(3000);
+                }
+            }
         }
 
-        await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+        if (builder.Configuration.GetValue("Database:SeedOnStartup", true))
+        {
+            await IdentitySeeder.SeedAsync(scope.ServiceProvider);
+            app.Logger.LogInformation("IdentitySeeder ejecutado con éxito.");
+        }
+        else
+        {
+            app.Logger.LogInformation("Omitiendo IdentitySeeder (Database:SeedOnStartup = false).");
+        }
     }
     catch (Exception ex)
     {

@@ -17,7 +17,7 @@ namespace TechStoreMVC.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.9")
+                .HasAnnotation("ProductVersion", "10.0.10")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -219,6 +219,70 @@ namespace TechStoreMVC.Migrations
                         .HasDatabaseName("UserNameIndex");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("TechStoreMVC.Models.AuditLog", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Accion")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<string>("Detalle")
+                        .HasMaxLength(1000)
+                        .HasColumnType("character varying(1000)");
+
+                    b.Property<string>("Entidad")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<string>("EntidadId")
+                        .HasMaxLength(80)
+                        .HasColumnType("character varying(80)");
+
+                    b.Property<DateTime>("Fecha")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("IpOrigen")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("Resultado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("UserAgent")
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("Usuario")
+                        .IsRequired()
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
+
+                    b.Property<string>("UsuarioId")
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Accion")
+                        .HasDatabaseName("IX_AuditLogs_Accion");
+
+                    b.HasIndex("Fecha")
+                        .HasDatabaseName("IX_AuditLogs_Fecha");
+
+                    b.HasIndex("UsuarioId")
+                        .HasDatabaseName("IX_AuditLogs_UsuarioId");
+
+                    b.ToTable("AuditLogs");
                 });
 
             modelBuilder.Entity("TechStoreMVC.Models.Categoria", b =>
@@ -542,6 +606,137 @@ namespace TechStoreMVC.Migrations
                     b.ToTable("Proveedores");
                 });
 
+            modelBuilder.Entity("TechStoreMVC.Models.TransaccionPago", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Activo")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("ClaveIdempotencia")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<DateTime?>("FechaActualizacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaAprobacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaEliminacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("MensajeError")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<string>("Moneda")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<decimal>("Monto")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<int>("NumeroIntento")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Proveedor")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("ReferenciaExterna")
+                        .HasMaxLength(120)
+                        .HasColumnType("character varying(120)");
+
+                    b.Property<string>("Resultado")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("VentaId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClaveIdempotencia")
+                        .IsUnique()
+                        .HasDatabaseName("IX_TransaccionesPago_ClaveIdempotencia_Unica");
+
+                    b.HasIndex("VentaId");
+
+                    b.HasIndex("Proveedor", "ReferenciaExterna")
+                        .IsUnique()
+                        .HasDatabaseName("IX_TransaccionesPago_Proveedor_Referencia_Unica")
+                        .HasFilter("\"ReferenciaExterna\" IS NOT NULL");
+
+                    b.ToTable("TransaccionesPago");
+                });
+
+            modelBuilder.Entity("TechStoreMVC.Models.UsuarioMfa", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CodigosRecuperacionHash")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<int>("CodigosRecuperacionRestantes")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("FechaActivacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaDesactivacion")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<bool>("Habilitado")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("SecretoProtegido")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("UltimoDesfasePasos")
+                        .HasColumnType("integer");
+
+                    b.Property<long>("UltimoPasoUsado")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("UsuarioId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("character varying(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UsuarioId")
+                        .IsUnique()
+                        .HasDatabaseName("IX_UsuariosMfa_UsuarioId_Unico");
+
+                    b.ToTable("UsuariosMfa");
+                });
+
             modelBuilder.Entity("TechStoreMVC.Models.Venta", b =>
                 {
                     b.Property<int>("Id")
@@ -553,8 +748,17 @@ namespace TechStoreMVC.Migrations
                     b.Property<bool>("Activo")
                         .HasColumnType("boolean");
 
+                    b.Property<string>("ClaveIdempotencia")
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
+
                     b.Property<int>("ClienteId")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Estado")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
 
                     b.Property<DateTime?>("FechaActualizacion")
                         .HasColumnType("timestamp with time zone");
@@ -565,18 +769,46 @@ namespace TechStoreMVC.Migrations
                     b.Property<DateTime?>("FechaEliminacion")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime?>("FechaExpiracionReserva")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime?>("FechaPago")
+                        .HasColumnType("timestamp with time zone");
+
                     b.Property<DateTime>("FechaVenta")
                         .HasColumnType("timestamp with time zone");
 
                     b.Property<int?>("MetodoPagoId")
                         .HasColumnType("integer");
 
+                    b.Property<decimal>("MontoPagado")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("MotivoEstado")
+                        .HasMaxLength(300)
+                        .HasColumnType("character varying(300)");
+
+                    b.Property<string>("ProveedorPago")
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<bool>("StockLiberado")
+                        .HasColumnType("boolean");
+
                     b.Property<decimal>("Total")
                         .HasColumnType("numeric");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("ClaveIdempotencia")
+                        .IsUnique()
+                        .HasDatabaseName("IX_Ventas_ClaveIdempotencia_Unica")
+                        .HasFilter("\"ClaveIdempotencia\" IS NOT NULL");
+
                     b.HasIndex("ClienteId");
+
+                    b.HasIndex("Estado")
+                        .HasDatabaseName("IX_Ventas_Estado");
 
                     b.HasIndex("MetodoPagoId");
 
@@ -698,6 +930,28 @@ namespace TechStoreMVC.Migrations
                     b.Navigation("Proveedor");
                 });
 
+            modelBuilder.Entity("TechStoreMVC.Models.TransaccionPago", b =>
+                {
+                    b.HasOne("TechStoreMVC.Models.Venta", "Venta")
+                        .WithMany("Transacciones")
+                        .HasForeignKey("VentaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Venta");
+                });
+
+            modelBuilder.Entity("TechStoreMVC.Models.UsuarioMfa", b =>
+                {
+                    b.HasOne("TechStoreMVC.Models.ApplicationUser", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Usuario");
+                });
+
             modelBuilder.Entity("TechStoreMVC.Models.Venta", b =>
                 {
                     b.HasOne("TechStoreMVC.Models.Cliente", "Cliente")
@@ -743,6 +997,8 @@ namespace TechStoreMVC.Migrations
             modelBuilder.Entity("TechStoreMVC.Models.Venta", b =>
                 {
                     b.Navigation("Detalles");
+
+                    b.Navigation("Transacciones");
                 });
 #pragma warning restore 612, 618
         }

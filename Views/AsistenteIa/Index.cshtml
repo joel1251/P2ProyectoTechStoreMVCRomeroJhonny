@@ -1,0 +1,110 @@
+@using TechStoreMVC.Services
+@{
+    ViewData["Title"] = "Asistente Comercial IA";
+    var estado = ViewBag.Estado as EstadoOllama;
+    var respuesta = ViewBag.Respuesta as RespuestaIa;
+    var funcion = ViewBag.Funcion as string;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2><i class="bi bi-robot"></i> Asistente Comercial IA (Ollama)</h2>
+        <a asp-action="Estado" class="btn btn-outline-info btn-sm">Diagnóstico del Servicio</a>
+    </div>
+
+    @if (estado != null && !estado.Disponible)
+    {
+        <div class="alert alert-warning">
+            <h4 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Ollama no está disponible</h4>
+            <p>@estado.Mensaje</p>
+            <hr>
+            <p class="mb-0">Para utilizar las funciones de IA local, asegúrate de iniciar el servidor de Ollama en tu máquina (por ejemplo, ejecutando <code>ollama serve</code>) y verifica que el modelo <strong>@estado.Modelo</strong> esté instalado (<code>ollama run @estado.Modelo</code>).</p>
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="card-title mb-0">Ficha Comercial de Producto</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Genera una descripción atractiva y orientada a ventas para un producto, basándose en sus datos reales (precio, categoría, proveedor y métricas de venta).</p>
+                        <form asp-action="FichaProducto" method="post">
+                            <div class="mb-3">
+                                <label for="productoId" class="form-label">Seleccione un producto</label>
+                                <select id="productoId" name="productoId" class="form-select" asp-items="@ViewBag.Productos" required>
+                                    <option value="">-- Seleccionar Producto --</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="bi bi-magic"></i> Generar Ficha</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="card-title mb-0">Resumen Comercial</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Analiza las métricas de ventas globales y solicita a la IA que interprete el rendimiento, destacando tendencias y sugiriendo acciones de inventario.</p>
+                        <form asp-action="ResumenComercial" method="post">
+                            <button type="submit" class="btn btn-success mt-4"><i class="bi bi-bar-chart-line"></i> Analizar Desempeño</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-header bg-secondary text-white">
+                        <h5 class="card-title mb-0">Consulta Libre</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">Haz cualquier tipo de consulta, desde preguntas escritas hasta tareas como sumar o multiplicar. ¡Pon a prueba a la IA!</p>
+                        @if (ViewBag.ErrorChatLibre != null)
+                        {
+                            <div class="alert alert-danger p-2">@ViewBag.ErrorChatLibre</div>
+                        }
+                        <form asp-action="ChatLibre" method="post">
+                            <div class="mb-3">
+                                <textarea name="pregunta" class="form-control" rows="3" placeholder="Escribe aquí tu pregunta..." required>@ViewBag.PreguntaRealizada</textarea>
+                            </div>
+                            <button type="submit" class="btn btn-secondary"><i class="bi bi-chat-dots"></i> Preguntar</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @{
+        var respuestaAUsar = respuesta ?? ViewBag.RespuestaChatLibre as RespuestaIa;
+    }
+    @if (respuestaAUsar != null)
+    {
+        <div class="card mt-4 border-info">
+            <div class="card-header bg-info text-white d-flex justify-content-between align-items-center">
+                <h5 class="card-title mb-0">
+                    <i class="bi bi-chat-left-dots"></i> Respuesta de IA
+                </h5>
+                <small>@respuestaAUsar.Modelo (En @(respuestaAUsar.MilisegundosRespuesta)ms)</small>
+            </div>
+            <div class="card-body bg-light">
+                @if (respuestaAUsar.Exito)
+                {
+                    <div style="white-space: pre-wrap; font-family: inherit;">@respuestaAUsar.Texto</div>
+                }
+                else
+                {
+                    <div class="alert alert-danger">
+                        <strong>Error al consultar a la IA:</strong> @respuestaAUsar.Error
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>

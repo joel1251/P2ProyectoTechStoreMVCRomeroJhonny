@@ -18,4 +18,11 @@ COPY --from=build-env /app/out .
 # Exposure port
 EXPOSE 8080
 
+# Install curl for healthcheck and create App_Data directory with correct permissions
+RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
+RUN mkdir -p /app/App_Data && chown -R app:app /app/App_Data
+
+# Run as non-root user
+USER app
+
 ENTRYPOINT ["dotnet", "TechStoreMVC.dll"]

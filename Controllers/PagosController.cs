@@ -187,5 +187,34 @@ namespace TechStoreMVC.Controllers
 
             return View();
         }
+
+        // ══════════════════════════════════════════════════════════════════
+        //  PAYPAL SMART BUTTONS
+        // ══════════════════════════════════════════════════════════════════
+        
+        [HttpGet]
+        public IActionResult PayPalBoton(int ventaId, string ordenId)
+        {
+            var ventaEnSesion = HttpContext.Session.GetInt32("VentaEnCurso");
+            if (ventaEnSesion == null || ventaEnSesion != ventaId)
+            {
+                TempData["Error"] = "No hay un pedido en curso valido en esta sesión.";
+                return RedirectToAction("Index", "Carrito");
+            }
+
+            var venta = _context.Ventas.AsNoTracking().FirstOrDefault(v => v.Id == ventaId);
+            if (venta == null) return NotFound();
+
+            ViewBag.VentaId = ventaId;
+            ViewBag.OrdenId = ordenId;
+            ViewBag.Total = venta.Total;
+            
+            // Pasamos el ClientId desde la configuración (a través de ViewBag) para el SDK.
+            // Esto asume que PayPalProviderOptions está inyectado, pero podemos sacarlo 
+            // de IConfiguration directamente. Para simplificar, inyectemos IConfiguration en el controlador.
+            // O mejor, podemos usar IConfiguration directamente en la Vista con @inject IConfiguration.
+
+            return View();
+        }
     }
 }

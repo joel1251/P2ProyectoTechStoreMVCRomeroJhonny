@@ -19,7 +19,13 @@ El sistema **TechStore** se orienta a solucionar los cuellos de botella operativ
 - Asegurar el procesamiento asíncrono y paginado de información mediante LINQ (Skip, Take) para prevenir sobrecarga de memoria RAM.
 - Orquestar la aplicación a través de contenedores Docker para un despliegue y portabilidad inmediatos.
 
+## Novedades de la Integración Final
+- **Base de Datos PostgreSQL**: Transición completa a PostgreSQL en todos los entornos (Desarrollo e Integración), asegurando compatibilidad con las funciones de migración y auditoría.
+- **Seguridad Avanzada (MFA y SMTP)**: Implementación de autenticación de dos factores (TOTP) y envío de correos electrónicos transaccionales usando SMTP local para recuperación de cuentas.
+- **Asistente Comercial Inteligente (Ollama)**: Integración con IA generativa local (modelo `qwen2.5:0.5b` o compatible). Capaz de crear fichas de producto optimizadas para SEO en base a los datos vivos de Entity Framework.
+
 ---
+
 
 ## Mapeo de Requisitos de la Rúbrica
 

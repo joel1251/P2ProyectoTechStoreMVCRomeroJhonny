@@ -187,23 +187,9 @@ namespace TechStoreMVC.Services.Pagos
                 var ordenId = raiz.GetProperty("id").GetString();
                 var estado = raiz.TryGetProperty("status", out var s) ? s.GetString() : null;
 
-                // El enlace de aprobación se llama "payer-action" cuando se envía
-                // payment_source.paypal, y "approve" en el flujo clásico.
-                string? urlAprobacion = null;
-                if (raiz.TryGetProperty("links", out var links))
-                {
-                    foreach (var link in links.EnumerateArray())
-                    {
-                        if (!link.TryGetProperty("rel", out var rel)) continue;
-                        var nombreRel = rel.GetString();
-                        if (string.Equals(nombreRel, "payer-action", StringComparison.OrdinalIgnoreCase) ||
-                            string.Equals(nombreRel, "approve", StringComparison.OrdinalIgnoreCase))
-                        {
-                            urlAprobacion = link.GetProperty("href").GetString();
-                            break;
-                        }
-                    }
-                }
+                // En vez de enviar al usuario a PayPal, lo enviamos a nuestra vista local
+                // para renderizar los Smart Buttons (incluyendo tarjeta de prueba).
+                string urlAprobacion = $"/Pagos/PayPalBoton?ventaId={referenciaInterna}&ordenId={ordenId}";
 
                 if (string.IsNullOrEmpty(ordenId))
                     return ResultadoCreacionPago.Falla("PayPal no devolvio un identificador de orden.");

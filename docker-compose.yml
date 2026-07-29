@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: techstore-postgres-db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: techstoredb
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d techstoredb"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  web:
+    image: p3proyectoromerojhonny-web:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: techstore-web-app
+    restart: always
+    ports:
+      - "5041:8080"
+    environment:
+      - ConnectionStrings__DefaultConnection=Host=db;Port=5432;Database=techstoredb;Username=postgres;Password=${DB_PASSWORD}
+      - ASPNETCORE_ENVIRONMENT=Development
+      - Database__MigrateOnStartup=true
+      - Database__SeedOnStartup=false
+      - Authentication__Google__ClientId=${GOOGLE_CLIENT_ID}
+      - Authentication__Google__ClientSecret=${GOOGLE_CLIENT_SECRET}
+      - Payments__PayPal__ClientId=${PAYPAL_CLIENT_ID}
+      - Payments__PayPal__ClientSecret=${PAYPAL_CLIENT_SECRET}
+      - Payments__PayPhone__Token=${PAYPHONE_TOKEN}
+      - Payments__PayPhone__StoreId=${PAYPHONE_STORE_ID}
+      - Ollama__BaseUrl=http://host.docker.internal:11434
+    depends_on:
+      - db
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health/live"]
+      interval: 15s
+      timeout: 10s
+      retries: 3
+    volumes:
+      - webdata:/app/App_Data
+
+volumes:
+  pgdata:
+  webdata:

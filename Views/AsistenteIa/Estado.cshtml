@@ -1,0 +1,63 @@
+@model TechStoreMVC.Services.EstadoOllama
+@{
+    ViewData["Title"] = "Estado del Servicio de IA";
+}
+
+<div class="container mt-4">
+    <h2>Estado de Ollama</h2>
+    <hr />
+
+    @if (Model.Disponible)
+    {
+        <div class="alert alert-success">
+            <h4 class="alert-heading"><i class="bi bi-check-circle"></i> Servicio en línea</h4>
+            <p>Ollama está respondiendo correctamente en <strong>@Model.BaseUrl</strong>.</p>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            <h4 class="alert-heading"><i class="bi bi-x-circle"></i> Servicio inalcanzable</h4>
+            <p>Ollama no está disponible o el modelo configurado no existe.</p>
+            <hr>
+            <p class="mb-0"><strong>Detalle:</strong> @Model.Mensaje</p>
+        </div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-header">Configuración Actual</div>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>URL Base:</strong> <code>@Model.BaseUrl</code></li>
+            <li class="list-group-item">
+                <strong>Modelo Objetivo:</strong> <code>@Model.Modelo</code>
+                @if (Model.Disponible && !Model.ModelosInstalados.Contains(Model.Modelo))
+                {
+                    <span class="badge bg-warning text-dark ms-2">Modelo no encontrado en la lista local.</span>
+                }
+            </li>
+        </ul>
+    </div>
+
+    @if (Model.ModelosInstalados.Any())
+    {
+        <div class="card">
+            <div class="card-header">Modelos Instalados Localmente</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var modelo in Model.ModelosInstalados)
+                {
+                    <li class="list-group-item">
+                        <i class="bi bi-box"></i> @modelo
+                        @if (modelo.StartsWith(Model.Modelo, StringComparison.OrdinalIgnoreCase))
+                        {
+                            <span class="badge bg-success ms-2">Objetivo</span>
+                        }
+                    </li>
+                }
+            </ul>
+        </div>
+    }
+
+    <div class="mt-4">
+        <a asp-action="Index" class="btn btn-secondary">Volver al Asistente</a>
+    </div>
+</div>

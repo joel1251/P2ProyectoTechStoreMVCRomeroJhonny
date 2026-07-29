@@ -654,8 +654,26 @@
                asp-controller="Home" asp-action="PruebasPermisos">
                 <i class="bi bi-shield-check"></i> Mis Permisos
             </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Seguridad" ? "here" : "")"
+                   asp-controller="Account" asp-action="Seguridad">
+                    <i class="bi bi-shield-lock"></i> Seguridad / MFA
+                </a>
+            }
+            @if (User.IsInRole("Administrador") || User.IsInRole("Supervisor") || User.IsInRole("Vendedor"))
+            {
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "AsistenteIa" ? "here" : "")"
+                   asp-controller="AsistenteIa" asp-action="Index">
+                    <i class="bi bi-robot"></i> Asistente IA
+                </a>
+            }
             @if (User.IsInRole("Administrador"))
             {
+                <a class="rail-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Auditoria" ? "here" : "")"
+                   asp-controller="Auditoria" asp-action="Index">
+                    <i class="bi bi-journal-text"></i> Auditoría
+                </a>
                 <a class="rail-link @(ViewContext.RouteData.Values["action"]?.ToString() == "PanelAdministracion" ? "here" : "")"
                    asp-controller="Home" asp-action="PanelAdministracion">
                     <i class="bi bi-gear-fill"></i> Panel Admin

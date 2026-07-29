@@ -16,8 +16,10 @@ namespace TechStoreMVC.Controllers
     ///
     /// Si Ollama no está disponible la vista lo explica y ofrece los comandos
     /// exactos para levantarlo; en ningún caso se propaga una excepción.
+    /// <summary>
+    /// Asistente de IA local (Ollama) para el equipo comercial y clientes.
     /// </summary>
-    [Authorize(Roles = "Administrador,Supervisor,Vendedor")]
+    [Authorize(Roles = "Administrador,Supervisor,Vendedor,Cliente")]
     public class AsistenteIaController : Controller
     {
         private readonly IOllamaService _ollama;
@@ -58,6 +60,27 @@ namespace TechStoreMVC.Controllers
 
             ViewBag.Respuesta = respuesta;
             ViewBag.Funcion = "resumen";
+
+            await CargarContextoAsync();
+            return View(nameof(Index));
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ChatLibre(string pregunta)
+        {
+            if (string.IsNullOrWhiteSpace(pregunta))
+            {
+                ViewBag.ErrorChatLibre = "Debes ingresar una pregunta válida.";
+            }
+            else
+            {
+                var respuesta = await _ollama.ChatLibreAsync(pregunta);
+                ViewBag.RespuestaChatLibre = respuesta;
+                ViewBag.PreguntaRealizada = pregunta;
+            }
+
+            ViewBag.Funcion = "chatlibre";
 
             await CargarContextoAsync();
             return View(nameof(Index));

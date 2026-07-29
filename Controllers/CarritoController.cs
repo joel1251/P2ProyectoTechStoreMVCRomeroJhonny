@@ -65,7 +65,11 @@ namespace TechStoreMVC.Controllers
             => HttpContext.Session.SetString(ClaveSesionCarrito, JsonSerializer.Serialize(carrito));
 
         // GET: /Carrito
-        public IActionResult Index() => View(GetCarrito());
+        public IActionResult Index()
+        {
+            HttpContext.Session.Remove(ClaveSesionIdempotencia);
+            return View(GetCarrito());
+        }
 
         // POST: /Carrito/Agregar
         [HttpPost]
@@ -262,6 +266,7 @@ namespace TechStoreMVC.Controllers
 
             if (!resultado.Exito)
             {
+                HttpContext.Session.Remove(ClaveSesionIdempotencia);
                 TempData["Error"] = resultado.Error;
                 if (resultado.Advertencias.Count > 0)
                     TempData["Advertencias"] = JsonSerializer.Serialize(resultado.Advertencias);

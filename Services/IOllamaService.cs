@@ -27,5 +27,10 @@ namespace TechStoreMVC.Services
         /// sugiere acciones concretas de inventario.
         /// </summary>
         Task<RespuestaIa> ResumirDesempenoComercialAsync(CancellationToken ct = default);
+
+        /// <summary>
+        /// Permite enviar cualquier pregunta libre al asistente.
+        /// </summary>
+        Task<RespuestaIa> ChatLibreAsync(string mensaje, CancellationToken ct = default);
     }
 }

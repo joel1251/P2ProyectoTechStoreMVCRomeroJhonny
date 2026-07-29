@@ -208,6 +208,21 @@ namespace TechStoreMVC.Services
             return respuesta;
         }
 
+        // ── Consulta Libre ────────────────────────────────────────────────
+        public async Task<RespuestaIa> ChatLibreAsync(string mensaje, CancellationToken ct = default)
+        {
+            var respuesta = await GenerarAsync(mensaje, ct);
+
+            await _auditoria.RegistrarAsync(
+                AccionAuditoria.ConsultaIa,
+                respuesta.Exito ? ResultadoAuditoria.Exito : ResultadoAuditoria.Fallo,
+                "Chat Libre", "Generico",
+                $"Consulta libre generada con Ollama modelo '{_options.Model}'. " +
+                (respuesta.Exito ? $"Latencia {respuesta.MilisegundosRespuesta} ms." : $"Error: {respuesta.Error}"));
+
+            return respuesta;
+        }
+
         // ── Llamada al modelo ─────────────────────────────────────────────
         private async Task<RespuestaIa> GenerarAsync(string prompt, CancellationToken ct)
         {

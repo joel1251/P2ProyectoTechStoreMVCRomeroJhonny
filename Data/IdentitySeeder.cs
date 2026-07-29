@@ -158,7 +158,22 @@ namespace TechStoreMVC.Data
                 .Take(2)
                 .ToListAsync();
 
-            if (clientesReservados.Count != 1)
+            if (clientesReservados.Count == 0)
+            {
+                var nuevoCliente = new Cliente
+                {
+                    Nombre = "Cliente de Prueba",
+                    Cedula = CedulaClientePrueba,
+                    Telefono = "0999999999",
+                    Activo = true,
+                    ApplicationUserId = usuarioCliente.Id
+                };
+                context.Clientes.Add(nuevoCliente);
+                await context.SaveChangesAsync();
+                return;
+            }
+
+            if (clientesReservados.Count > 1)
             {
                 throw new InvalidOperationException(
                     $"Se esperaba un unico Cliente con cedula {CedulaClientePrueba}, " +
